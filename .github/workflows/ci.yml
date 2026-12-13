@@ -1,4 +1,4 @@
-﻿name: InsureCore CI
+name: InsureCore CI
 
 on:
   push:
@@ -215,7 +215,7 @@ jobs:
       - name: Build backend image
         uses: docker/build-push-action@v6
         with:
-          context: .
+          context: ./backend
           file: backend/Dockerfile
           push: false
           tags: insurecore/backend:ci
