@@ -239,7 +239,7 @@ jobs:
       - name: Build claims analytics image
         uses: docker/build-push-action@v6
         with:
-          context: .
+          context: ./services/claims-analytics
           file: services/claims-analytics/Dockerfile
           push: false
           tags: insurecore/claims-analytics:ci
