@@ -1,0 +1,277 @@
+﻿name: InsureCore CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - "assessment/**"
+  pull_request:
+    branches:
+      - main
+      - master
+      - "assessment/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: insurecore-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  frontend:
+    name: Frontend Tests and Production Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run frontend tests
+        run: npm test --if-present
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Upload frontend build information
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: insurecore-frontend-build
+          path: frontend/.next
+          if-no-files-found: ignore
+          retention-days: 7
+
+  backend:
+    name: Backend Tests and Database Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: insurecore_ci
+          POSTGRES_USER: insurecore_app
+          POSTGRES_PASSWORD: insurecore_ci_test_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U insurecore_app -d insurecore_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 15
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+
+    defaults:
+      run:
+        working-directory: backend
+
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgres://insurecore_app:insurecore_ci_test_password@localhost:5432/insurecore_ci
+      PGHOST: localhost
+      PGPORT: 5432
+      PGDATABASE: insurecore_ci
+      PGUSER: insurecore_app
+      PGPASSWORD: insurecore_ci_test_password
+      REDIS_URL: redis://localhost:6379
+      JWT_SECRET: insurecore_ci_only_test_secret_minimum_32_characters
+      JWT_ACCESS_SECRET: insurecore_ci_only_test_access_secret_32_chars
+      JWT_REFRESH_SECRET: insurecore_ci_only_test_refresh_secret_32_chars
+      INSURECORE_ENGINE_API_KEY: insurecore_ci_engine_test_key
+      INSURECORE_ANALYTICS_API_KEY: insurecore_ci_analytics_test_key
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Apply database migrations
+        run: npm run db:migrate --if-present
+      - name: Seed synthetic insurance data
+        run: npm run db:seed
+
+      - name: Run backend tests
+        run: npm test
+
+      - name: Verify database schema
+        run: npm run db:verify --if-present
+
+      - name: Production dependency audit
+        run: npm audit --omit=dev --audit-level=high
+
+  premium-engine:
+    name: Premium Engine Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: services/premium-engine
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: services/premium-engine/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Run premium engine tests
+        run: python -m pytest -q
+
+  claims-analytics:
+    name: Claims Analytics Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: services/claims-analytics
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: services/claims-analytics/requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest
+
+      - name: Run analytics tests
+        run: python -m pytest -q
+
+  docker-build:
+    name: Docker Image Build Verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs:
+      - frontend
+      - backend
+      - premium-engine
+      - claims-analytics
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build backend image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: backend/Dockerfile
+          push: false
+          tags: insurecore/backend:ci
+
+      - name: Build frontend image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: frontend/Dockerfile
+          push: false
+          tags: insurecore/frontend:ci
+
+      - name: Build premium engine image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: services/premium-engine/Dockerfile
+          push: false
+          tags: insurecore/premium-engine:ci
+
+      - name: Build claims analytics image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: services/claims-analytics/Dockerfile
+          push: false
+          tags: insurecore/claims-analytics:ci
+
+  pipeline-summary:
+    name: CI Pipeline Summary
+    runs-on: ubuntu-latest
+    if: always()
+    needs:
+      - frontend
+      - backend
+      - premium-engine
+      - claims-analytics
+      - docker-build
+
+    steps:
+      - name: Report pipeline result
+        shell: bash
+        run: |
+          echo "Frontend: ${{ needs.frontend.result }}"
+          echo "Backend: ${{ needs.backend.result }}"
+          echo "Premium Engine: ${{ needs.premium-engine.result }}"
+          echo "Claims Analytics: ${{ needs.claims-analytics.result }}"
+          echo "Docker Build: ${{ needs.docker-build.result }}"
+
+          if [[ "${{ needs.frontend.result }}" != "success" ||
+                "${{ needs.backend.result }}" != "success" ||
+                "${{ needs.premium-engine.result }}" != "success" ||
+                "${{ needs.claims-analytics.result }}" != "success" ||
+                "${{ needs.docker-build.result }}" != "success" ]]; then
+            echo "CI pipeline failed."
+            exit 1
+          fi
+
+          echo "All required CI jobs passed."
