@@ -231,7 +231,7 @@ jobs:
       - name: Build premium engine image
         uses: docker/build-push-action@v6
         with:
-          context: .
+          context: ./services/premium-engine
           file: services/premium-engine/Dockerfile
           push: false
           tags: insurecore/premium-engine:ci
