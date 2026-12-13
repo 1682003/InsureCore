@@ -1,0 +1,71 @@
+﻿============================================================
+INSURECORE PROJECT 12
+ASSESSMENT 12 - CLAIMS AND POLICY TESTING
+============================================================
+
+Generated: 2026-12-13 15:22:31 +05:30
+Repository: E:\InsureCore
+Branch: assessment/10-git-change-governance
+Duration: 00:01:04.2642219
+
+Overall result: ALL EXECUTED CHECKS PASSED
+Passed checks: 19
+Failed checks: 0
+Skipped checks: 0
+Discovered test files: 9
+
+GIT STATUS:
+## No commits yet on assessment/10-git-change-governance
+?? .github/
+?? .gitignore
+?? CONTRIBUTING.md
+?? README.md
+?? assessment-07-eligibility-backup-20261213-141345/
+?? audit-results/
+?? backend/
+?? docker-compose.yml
+?? docs/
+?? evidence/
+?? frontend/
+?? scripts/
+?? services/
+?? tests/
+
+REMOTE STATUS:
+No Git remote configured.
+
+PASSED CHECKS:
+[PASS] Git repository: E:/InsureCore
+[PASS] Git branch: assessment/10-git-change-governance
+[PASS] Node.js v24.14.1
+[PASS] npm 11.11.0
+[PASS] Premium engine Python environment
+[PASS] Claims analytics Python environment
+[PASS] frontend\package.json has test script
+[PASS] backend\package.json has test script
+[PASS] Assessment test matrix generated
+[PASS] Assessment documentation created
+[PASS] Evidence README created
+[PASS] Frontend automated tests with coverage
+[PASS] Frontend production build
+[PASS] Backend automated tests with coverage
+[PASS] PostgreSQL database verification
+[PASS] Premium engine pytest
+[PASS] Claims analytics pytest
+[PASS] Backend production dependency audit
+[PASS] Automated test inventory generated: 9 files
+
+FAILED CHECKS:
+
+SKIPPED CHECKS:
+
+SAFETY:
+No commit or push performed.
+No Docker containers modified.
+No Docker volumes deleted.
+No database reset or recreation performed.
+Existing project tests preserved.
+Synthetic data only.
+
+HOSTED CI:
+Not verified by local execution.

@@ -1,0 +1,29 @@
+﻿INSURECORE — ASSESSMENT 07
+Claims Workflow Engine
+Generated: 2026-12-13 13:55:39
+
+Implementation files:
+- backend/src/routes/claim-workflow.routes.js
+- backend/src/db/migrations/004_claims_workflow.sql
+- backend/src/routes/index.js
+
+Features implemented:
+- Persistent claim intake
+- Tenant-scoped claim reads
+- Role-restricted review and decision transitions
+- Active-policy approval validation
+- Transactional claim state updates
+- PostgreSQL row locking
+- Unique settlement per claim
+- Settlement amount validation
+- PostgreSQL-backed idempotency
+- Audit events
+- Synthetic settlement records only
+
+Automated backend test command: npm test
+Dependency audit command: npm audit --omit=dev
+
+IMPORTANT:
+This evidence file records the implementation and test command.
+The actual command results must be reviewed in the terminal output.
+No external payment processing is claimed.

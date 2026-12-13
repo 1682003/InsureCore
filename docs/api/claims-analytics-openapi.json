@@ -1,0 +1,176 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "InsureCore Claims Analytics API",
+    "version": "1.0.0",
+    "description": "Synthetic claims analytics service."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000",
+      "description": "Container/internal service URL; host port depends on deployment."
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "serviceApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "get__health",
+        "summary": "Health",
+        "description": "Documented from the previously verified service contract; confirm against current source before external publication.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "401": {
+            "description": "Missing or invalid API key, where protected"
+          },
+          "422": {
+            "description": "Request validation error"
+          },
+          "500": {
+            "description": "Unexpected service error"
+          }
+        }
+      }
+    },
+    "/api/v1/analytics/claims/summary": {
+      "post": {
+        "operationId": "post__api_v1_analytics_claims_summary",
+        "summary": "Claims summary",
+        "description": "Documented from the previously verified service contract; confirm against current source before external publication.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "401": {
+            "description": "Missing or invalid API key, where protected"
+          },
+          "422": {
+            "description": "Request validation error"
+          },
+          "500": {
+            "description": "Unexpected service error"
+          }
+        },
+        "security": [
+          {
+            "serviceApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analytics/claims/status-breakdown": {
+      "post": {
+        "operationId": "post__api_v1_analytics_claims_status_breakdown",
+        "summary": "Status breakdown",
+        "description": "Documented from the previously verified service contract; confirm against current source before external publication.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "401": {
+            "description": "Missing or invalid API key, where protected"
+          },
+          "422": {
+            "description": "Request validation error"
+          },
+          "500": {
+            "description": "Unexpected service error"
+          }
+        },
+        "security": [
+          {
+            "serviceApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analytics/claims/monthly-trend": {
+      "post": {
+        "operationId": "post__api_v1_analytics_claims_monthly_trend",
+        "summary": "Monthly trend",
+        "description": "Documented from the previously verified service contract; confirm against current source before external publication.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "401": {
+            "description": "Missing or invalid API key, where protected"
+          },
+          "422": {
+            "description": "Request validation error"
+          },
+          "500": {
+            "description": "Unexpected service error"
+          }
+        },
+        "security": [
+          {
+            "serviceApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analytics/claims/severity-breakdown": {
+      "post": {
+        "operationId": "post__api_v1_analytics_claims_severity_breakdown",
+        "summary": "Severity breakdown",
+        "description": "Documented from the previously verified service contract; confirm against current source before external publication.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "401": {
+            "description": "Missing or invalid API key, where protected"
+          },
+          "422": {
+            "description": "Request validation error"
+          },
+          "500": {
+            "description": "Unexpected service error"
+          }
+        },
+        "security": [
+          {
+            "serviceApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/analytics/claims/product-summary": {
+      "post": {
+        "operationId": "post__api_v1_analytics_claims_product_summary",
+        "summary": "Product summary",
+        "description": "Documented from the previously verified service contract; confirm against current source before external publication.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "401": {
+            "description": "Missing or invalid API key, where protected"
+          },
+          "422": {
+            "description": "Request validation error"
+          },
+          "500": {
+            "description": "Unexpected service error"
+          }
+        },
+        "security": [
+          {
+            "serviceApiKey": []
+          }
+        ]
+      }
+    }
+  }
+}

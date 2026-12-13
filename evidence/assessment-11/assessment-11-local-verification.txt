@@ -1,0 +1,229 @@
+﻿INSURECORE PROJECT 12 - ASSESSMENT 11
+INSURANCE CI/CD PIPELINE
+Generated: 2026-12-13 15:16:46 +05:30
+Repository: E:\InsureCore
+Branch: assessment/10-git-change-governance
+
+Status: LOCAL IMPLEMENTATION AND EXECUTED CHECKS PASSED
+Failure count: 0
+
+CI workflow: .github/workflows/ci.yml
+Documentation: docs/ASSESSMENT-11-CICD-PIPELINE.md
+Validator: scripts/validate-assessment11-cicd.ps1
+
+Frontend CI: configured
+Backend CI: configured
+PostgreSQL CI service: configured
+Redis CI service: configured
+Premium engine CI: configured
+Claims analytics CI: configured
+Docker build CI: configured
+Pipeline summary: configured
+Dependency audit: configured
+
+Remote state: No Git remote configured. Hosted GitHub Actions execution is pending.
+
+LOCAL EXECUTION RESULTS:
+[PASS] Git repository: E:/InsureCore
+[INFO] Current branch: assessment/10-git-change-governance
+[PASS] Found frontend\package.json
+[PASS] Found backend\package.json
+[PASS] Found services\premium-engine\requirements.txt
+[PASS] Found services\claims-analytics\requirements.txt
+[PASS] Found frontend\Dockerfile
+[PASS] Found backend\Dockerfile
+[PASS] Found services\premium-engine\Dockerfile
+[PASS] Found services\claims-analytics\Dockerfile
+[PASS] Found docker-compose.yml
+[INFO] Package inspected: frontend\package.json
+[INFO] Package inspected: backend\package.json
+[PASS] .github/workflows/ci.yml created
+[PASS] Assessment 11 documentation created
+[PASS] Assessment 11 validator created
+[PASS] Workflow term: name: InsureCore CI
+[PASS] Workflow term: pull_request:
+[PASS] Workflow term: workflow_dispatch:
+[PASS] Workflow term: frontend:
+[PASS] Workflow term: backend:
+[PASS] Workflow term: premium-engine:
+[PASS] Workflow term: claims-analytics:
+[PASS] Workflow term: docker-build:
+[PASS] Workflow term: pipeline-summary:
+[PASS] Workflow term: postgres:16-alpine
+[PASS] Workflow term: redis:7-alpine
+[PASS] Workflow term: npm ci
+[PASS] Workflow term: npm test
+[PASS] Workflow term: python -m pytest
+[PASS] Assessment 11 validator
+[INFO] Node: v24.14.1
+[INFO] npm: 11.11.0
+
+> insurecore-frontend@1.0.0 test
+> node --test
+
+Γ£ö accepts minimum coverage (1.5ms)
+Γ£ö accepts normal coverage (0.1234ms)
+Γ£ö rejects coverage below minimum (0.0855ms)
+Γ£ö rejects coverage above maximum (0.1048ms)
+Γ£ö rejects NaN (0.4721ms)
+Γ£ö rejects infinity (0.1104ms)
+Γ£ö declares six required roles (0.7748ms)
+Γ£ö includes policyholder role (0.411ms)
+Γ£ö includes underwriter role (0.1149ms)
+Γ£ö includes claims officer role (0.1973ms)
+Γ£ö includes finance officer role (0.1016ms)
+Γ£ö includes administrator role (0.0874ms)
+Γ£ö does not include undeclared superuser role (0.0742ms)
+Γä╣ tests 13
+Γä╣ suites 0
+Γä╣ pass 13
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 119.8746
+[PASS] Frontend automated tests
+
+> insurecore-frontend@1.0.0 build
+> next build
+
+Γû▓ Next.js 16.5.1 (Turbopack)
+Γ£ô Running next.config.ts took 260ms
+
+  Creating an optimized production build ...
+Γ£ô Compiled successfully in 1591ms
+  Running TypeScript ...
+  Finished TypeScript in 2.8s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/3) ...
+Γ£ô Generating static pages using 3 workers (3/3) in 308ms
+  Finalizing page optimization ...
+
+Route (app)
+Γöî Γùï /
+Γöö Γùï /_not-found
+
+
+Γùï  (Static)  prerendered as static content
+
+[PASS] Frontend production build
+
+> insurecore-backend@1.0.0 test
+> node --test
+
+Γ£ö Root endpoint returns backend service information (59.5501ms)
+Γ£ö API metadata endpoint responds successfully (11.4188ms)
+Γ£ö Health liveness endpoint responds successfully (8.0514ms)
+Γ£ö Health readiness endpoint responds successfully (14.1973ms)
+Γ£ö Products endpoint returns product catalogue (13.0411ms)
+Γ£ö Product detail endpoint returns an existing product (21.7758ms)
+Γ£ö Unknown product returns 404 (8.6183ms)
+Γ£ö Policy list requires authentication (11.9561ms)
+Γ£ö Policy detail requires authentication (7.1636ms)
+Γ£ö Claim list requires authentication (10.1288ms)
+Γ£ö Claim detail requires authentication (5.8573ms)
+Γ£ö Policy pagination endpoint does not bypass authentication (6.2421ms)
+Γ£ö Claim pagination endpoint does not bypass authentication (8.0271ms)
+Γ£ö Quote endpoint rejects an invalid request (77.12ms)
+Γ£ö Quote endpoint accepts a valid synthetic quote request (14.5819ms)
+Γ£ö Unknown API route returns 404 (6.039ms)
+Γ£ö Responses include a request identifier (6.501ms)
+Γ£ö Client supplied request identifier is propagated (8.3568ms)
+Γ£ö Express identification header is not exposed (6.0363ms)
+Γû╢ Authentication and authorization integration
+  Γ£ö Public registration creates policyholder only (984.6407ms)
+  Γ£ö Public registration cannot assign administrator role (11.8282ms)
+  Γ£ö Duplicate registration is rejected (440.8247ms)
+  Γ£ö Login returns access and refresh tokens (516.0707ms)
+  Γ£ö Invalid password is rejected (486.0317ms)
+  Γ£ö Protected profile requires authentication (4.9786ms)
+  Γ£ö Invalid bearer token is rejected (7.7628ms)
+  Γ£ö Authenticated user can read own profile (14.1914ms)
+  Γ£ö Policyholder cannot provision privileged accounts (8.4869ms)
+  Γ£ö Authenticated policyholder can access policy fixture endpoint (7.396ms)
+  Γ£ö Authenticated policyholder can access claim fixture endpoint (6.8754ms)
+  Γ£ö Unauthenticated policy detail request is rejected (8.6109ms)
+  Γ£ö Unauthenticated claim detail request is rejected (6.2359ms)
+  Γ£ö Refresh token rotation produces a new token (22.1865ms)
+  Γ£ö Reusing rotated token revokes its entire family (31.7347ms)
+  Γ£ö Security events are recorded (3.1852ms)
+  Γ£ö User password is stored as a bcrypt hash (2.5655ms)
+Γ£ö Authentication and authorization integration (2569.1156ms)
+Γû╢ Claims workflow PostgreSQL integration
+  Γ£ö Policyholder can submit a database-backed claim (61.6817ms)
+  Γ£ö Same intake key replays without creating another claim (21.5372ms)
+  Γ£ö Reusing an idempotency key with different input is rejected (15.1289ms)
+  Γ£ö Currency mismatch is rejected (19.8242ms)
+  Γ£ö Claim event date outside policy period is rejected (18.7037ms)
+  Γ£ö Excluded claim type is rejected (61.243ms)
+  Γ£ö Missing event date is rejected (12.8104ms)
+  Γ£ö Wrong role cannot perform claim review (8.0656ms)
+  Γ£ö Claims officer can move submitted claim to review (23.6676ms)
+  Γ£ö Claims officer can approve eligible claim (26.3778ms)
+  Γ£ö Policyholder can retrieve own claim and audit history (15.2252ms)
+  Γ£ö Finance officer can settle an approved claim once (20.908ms)
+  Γ£ö Settlement idempotency replays the original result (11.1347ms)
+  Γ£ö Different key cannot settle an already settled claim (9.5091ms)
+  Γ£ö Exactly one settlement row exists for the claim (3.5457ms)
+  Γ£ö Finance role cannot access claims review transition (6.5769ms)
+  Γ£ö Workflow listing is tenant-backed and returns claim (7.7944ms)
+  Γ£ö Database audit records the workflow transitions (2.1024ms)
+Γ£ö Claims workflow PostgreSQL integration (4098.422ms)
+Γ£ö Database connection is available (55.033ms)
+Γ£ö Core insurance tables exist (100.9208ms)
+Γ£ö Synthetic policy and claim records are linked (169.6585ms)
+Γ£ö Database rejects negative claim amounts (67.3197ms)
+Γ£ö payment adapter creates a synthetic payment intent (2.0836ms)
+Γ£ö notification adapter simulates email and SMS (0.3122ms)
+Γ£ö document adapter records metadata without uploading bytes (0.274ms)
+Γ£ö valid webhook HMAC signature is accepted (1.0012ms)
+Γ£ö invalid webhook signature is rejected (0.459ms)
+Γ£ö expired webhook timestamp is rejected (0.2295ms)
+Γ£ö malformed webhook signature is rejected (0.4186ms)
+Γ£ö retry delay increases exponentially and is capped (0.1729ms)
+Γ£ö Premium quote endpoint requires authentication (67.1045ms)
+Γ£ö Policy eligibility endpoint requires authentication (8.6505ms)
+Γ£ö Claim eligibility endpoint requires authentication (5.248ms)
+Γ£ö Premium quote schema accepts a valid engine request (3.7252ms)
+Γ£ö Premium quote schema rejects deductible equal to coverage (0.4191ms)
+Γ£ö Premium quote schema rejects unsupported product type (0.2723ms)
+Γ£ö Policy eligibility schema rejects expiry before effective date (1.4445ms)
+Γ£ö Policy eligibility schema rejects invalid calendar dates (0.5724ms)
+Γ£ö Claim eligibility schema rejects available coverage above limit (1.7191ms)
+Γ£ö Claim eligibility schema defaults excluded_event to false (0.674ms)
+Γä╣ tests 78
+Γä╣ suites 0
+Γä╣ pass 78
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 35491.1291
+[PASS] Backend automated tests
+found 0 vulnerabilities
+[PASS] Backend production dependency audit
+................                                                         [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  E:\InsureCore\services\premium-engine\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 1 warning in 0.82s
+[PASS] premium-engine pytest
+................                                                         [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  E:\InsureCore\services\claims-analytics\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 1 warning in 1.01s
+[PASS] claims-analytics pytest
+[INFO] Docker daemon available: True
+[INFO] No containers started, stopped or recreated by this script.
+
+No commit or push performed.
+No Docker containers or volumes modified.
+No production database modified.
+Hosted CI success is not claimed until a real GitHub run passes.

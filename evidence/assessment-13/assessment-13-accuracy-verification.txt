@@ -1,0 +1,44 @@
+﻿============================================================
+INSURECORE ASSESSMENT 13
+API DOCUMENTATION ACCURACY VERIFICATION
+============================================================
+
+Date: 2026-12-13 15:29:00 +05:30
+
+Express OpenAPI:
+- OpenAPI version: 3.1.0
+- Server URL: http://127.0.0.1:14090
+- Operations: 63
+- Duplicate /api/v1 server prefix: Corrected
+
+Postman:
+- Backend base URL: http://127.0.0.1:14090
+- Premium Engine host URL: Not configured; no host port published.
+- Claims Analytics host URL: Not configured; no host port published.
+
+Runtime checks:
+
+Component                URL                                        Result  StatusCode Details                                                                                                                                            
+---------                ---                                        ------  ---------- -------                                                                                                                                            
+Express Backend          http://127.0.0.1:14090/api/v1/health/live  PASS           200 {"success":true,"data":{"status":"alive","service":"insurecore-backend","timestamp":"2026-12-13T09:59:00.219Z"},"requestId":"922c47a8-e625-47bb-...
+Express Backend          http://127.0.0.1:14090/api/v1/health/ready PASS           200 {"success":true,"data":{"status":"ready","checks":{"application":"ok","database":"not_configured","redis":"not_configured"},"note":"Infrastructu...
+insurecore-a09-premium   Docker container                           healthy          0 Container state: running                                                                                                                           
+insurecore-a09-analytics Docker container                           healthy          0 Container state: running                                                                                                                           
+
+
+
+
+Limitations:
+- Python services are internal Docker services.
+- No host-published ports were discovered for Python services.
+- OpenAPI generic responses are not full response schemas.
+- Documentation structural tests do not establish every endpoint's runtime behavior.
+- Backend readiness may report database/Redis as not_configured.
+
+No commits or pushes performed.
+No database changes performed.
+No Docker containers recreated.
+No volumes deleted.
+
+A13 CORRECTION CONTINUATION COMPLETED.
+============================================================

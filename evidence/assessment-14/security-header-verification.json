@@ -1,0 +1,26 @@
+﻿[
+    {
+        "Header":  "X-Content-Type-Options",
+        "Present":  true,
+        "Value":  "nosniff",
+        "Result":  "PASS"
+    },
+    {
+        "Header":  "X-Frame-Options",
+        "Present":  true,
+        "Value":  "SAMEORIGIN",
+        "Result":  "PASS"
+    },
+    {
+        "Header":  "Referrer-Policy",
+        "Present":  true,
+        "Value":  "strict-origin-when-cross-origin",
+        "Result":  "PASS"
+    },
+    {
+        "Header":  "X-XSS-Protection",
+        "Present":  true,
+        "Value":  "0",
+        "Result":  "PASS"
+    }
+]

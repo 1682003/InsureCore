@@ -1,0 +1,140 @@
+﻿name: insurecore-a09
+
+services:
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: insurecore-a09-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:13090:3000"
+    environment:
+      NODE_ENV: production
+      NEXT_TELEMETRY_DISABLED: "1"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - insurecore-a09-network
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 20s
+      timeout: 8s
+      retries: 5
+      start_period: 45s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: insurecore-a09-backend
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "4000"
+    ports:
+      - "127.0.0.1:14090:4000"
+    depends_on:
+      premium-engine:
+        condition: service_healthy
+      claims-analytics:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - insurecore-a09-network
+      - existing-backend-network
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4000/api/v1/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 8s
+      retries: 5
+      start_period: 25s
+
+  premium-engine:
+    build:
+      context: ./services/premium-engine
+      dockerfile: Dockerfile
+    container_name: insurecore-a09-premium
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    expose:
+      - "8000"
+    networks:
+      - insurecore-a09-network
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"
+      interval: 15s
+      timeout: 6s
+      retries: 5
+      start_period: 20s
+
+  claims-analytics:
+    build:
+      context: ./services/claims-analytics
+      dockerfile: Dockerfile
+    container_name: insurecore-a09-analytics
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    expose:
+      - "8000"
+    networks:
+      - insurecore-a09-network
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"
+      interval: 15s
+      timeout: 6s
+      retries: 5
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine
+    container_name: insurecore-a09-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:16390:6379"
+    volumes:
+      - insurecore_a09_redis_data:/data
+    networks:
+      - insurecore-a09-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  insurecore-a09-network:
+    name: insurecore-a09-network
+    driver: bridge
+
+  existing-backend-network:
+    external: true
+    name: backend_default
+
+volumes:
+  insurecore_a09_redis_data:
+    name: insurecore_a09_redis_data

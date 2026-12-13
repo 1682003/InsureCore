@@ -1,0 +1,102 @@
+﻿[
+    {
+        "File":  "services\\claims-analytics\\app\\main.py",
+        "Line":  20,
+        "Method":  "GET",
+        "Declaration":  "@app.get(\"/health\")",
+        "APIKeyReference":  true,
+        "ResponseModelReference":  false,
+        "ValidationReference":  false,
+        "Context":  "@app.get(\"/health\")\ndef health():\n    return {\n        \"status\": \"healthy\",\n        \"service\": \"insurecore-claims-analytics\",\n        \"version\": \"1.0.0\"\n    }\n\n\n@app.post(\"/api/v1/analytics/claims/summary\")\ndef claims_summary(request: AnalyticsRequest, authenticated: bool = Depends(require_api_key)):\n    return summarize_claims(request.claims)\n\n\n@app.post(\"/api/v1/analytics/claims/status-breakdown\")\ndef claims_status_breakdown(request: AnalyticsRequest, authenticated: bool = Depends(require_api_key)):"
+    },
+    {
+        "File":  "services\\claims-analytics\\app\\main.py",
+        "Line":  29,
+        "Method":  "POST",
+        "Declaration":  "@app.post(\"/api/v1/analytics/claims/summary\")",
+        "APIKeyReference":  true,
+        "ResponseModelReference":  false,
+        "ValidationReference":  false,
+        "Context":  "@app.post(\"/api/v1/analytics/claims/summary\")\ndef claims_summary(request: AnalyticsRequest, authenticated: bool = Depends(require_api_key)):\n    return summarize_claims(request.claims)\n\n\n@app.post(\"/api/v1/analytics/claims/status-breakdown\")\ndef claims_status_breakdown(request: AnalyticsRequest, authenticated: bool = Depends(require_api_key)):\n    return {\"items\": status_breakdown(request.claims)}\n\n\n@app.post(\"/api/v1/analytics/claims/monthly-trend\")\ndef claims_monthly_trend(request: AnalyticsRequest, authenticated: bool = Depends(require_api_key)):\n    return {\"items\": monthly_trend(request.claims)}\n\n\n@app.post(\"/api/v1/analytics/claims/severity-breakdown\")"
+    },
+    {
+        "File":  "services\\claims-analytics\\app\\main.py",
+        "Line":  34,
+        "Method":  "POST",
+        "Declaration":  "@app.post(\"/api/v1/analytics/claims/status-breakdown\")",
+        "APIKeyReference":  true,
+        "ResponseModelReference":  false,
+        "ValidationReference":  false,
+        "Context":  "@app.post(\"/api/v1/analytics/claims/status-breakdown\")\ndef claims_status_breakdown(request: AnalyticsRequest, authenticated: bool = Depends(require_api_key)):\n    return {\"items\": status_breakdown(request.claims)}\n\n\n@app.post(\"/api/v1/analytics/claims/monthly-trend\")\ndef claims_monthly_trend(request: AnalyticsRequest, authenticated: bool = Depends(require_api_key)):\n    return {\"items\": monthly_trend(request.claims)}\n\n\n@app.post(\"/api/v1/analytics/claims/severity-breakdown\")\ndef claims_severity_breakdown(request: AnalyticsRequest, authenticated: bool = Depends(require_api_key)):\n    return {\"items\": severity_breakdown(request.claims)}\n\n\n@app.post(\"/api/v1/analytics/claims/product-summary\")"
+    },
+    {
+        "File":  "services\\claims-analytics\\app\\main.py",
+        "Line":  39,
+        "Method":  "POST",
+        "Declaration":  "@app.post(\"/api/v1/analytics/claims/monthly-trend\")",
+        "APIKeyReference":  true,
+        "ResponseModelReference":  false,
+        "ValidationReference":  false,
+        "Context":  "@app.post(\"/api/v1/analytics/claims/monthly-trend\")\ndef claims_monthly_trend(request: AnalyticsRequest, authenticated: bool = Depends(require_api_key)):\n    return {\"items\": monthly_trend(request.claims)}\n\n\n@app.post(\"/api/v1/analytics/claims/severity-breakdown\")\ndef claims_severity_breakdown(request: AnalyticsRequest, authenticated: bool = Depends(require_api_key)):\n    return {\"items\": severity_breakdown(request.claims)}\n\n\n@app.post(\"/api/v1/analytics/claims/product-summary\")\ndef claims_product_summary(request: AnalyticsRequest, authenticated: bool = Depends(require_api_key)):\n    return {\"items\": product_summary(request.claims)}"
+    },
+    {
+        "File":  "services\\claims-analytics\\app\\main.py",
+        "Line":  44,
+        "Method":  "POST",
+        "Declaration":  "@app.post(\"/api/v1/analytics/claims/severity-breakdown\")",
+        "APIKeyReference":  true,
+        "ResponseModelReference":  false,
+        "ValidationReference":  false,
+        "Context":  "@app.post(\"/api/v1/analytics/claims/severity-breakdown\")\ndef claims_severity_breakdown(request: AnalyticsRequest, authenticated: bool = Depends(require_api_key)):\n    return {\"items\": severity_breakdown(request.claims)}\n\n\n@app.post(\"/api/v1/analytics/claims/product-summary\")\ndef claims_product_summary(request: AnalyticsRequest, authenticated: bool = Depends(require_api_key)):\n    return {\"items\": product_summary(request.claims)}"
+    },
+    {
+        "File":  "services\\claims-analytics\\app\\main.py",
+        "Line":  49,
+        "Method":  "POST",
+        "Declaration":  "@app.post(\"/api/v1/analytics/claims/product-summary\")",
+        "APIKeyReference":  true,
+        "ResponseModelReference":  false,
+        "ValidationReference":  false,
+        "Context":  "@app.post(\"/api/v1/analytics/claims/product-summary\")\ndef claims_product_summary(request: AnalyticsRequest, authenticated: bool = Depends(require_api_key)):\n    return {\"items\": product_summary(request.claims)}"
+    },
+    {
+        "File":  "services\\premium-engine\\app\\main.py",
+        "Line":  8,
+        "Method":  "GET",
+        "Declaration":  "@app.get(\"/health\")",
+        "APIKeyReference":  true,
+        "ResponseModelReference":  false,
+        "ValidationReference":  false,
+        "Context":  "@app.get(\"/health\")\ndef health():\n    return {\"status\": \"healthy\", \"service\": \"premium-engine\", \"synthetic_data_only\": True}\n\n@app.post(\"/api/v1/premium/quote\")\ndef premium_quote(request: PremiumRequest, _: bool = Depends(require_api_key)):\n    return calculate_premium(request)\n\n@app.post(\"/api/v1/eligibility/policy\")\ndef policy_eligibility(request: PolicyEligibilityRequest, _: bool = Depends(require_api_key)):\n    return check_policy_eligibility(request)\n\n@app.post(\"/api/v1/eligibility/claim\")\ndef claim_eligibility(request: ClaimEligibilityRequest, _: bool = Depends(require_api_key)):\n    return check_claim_eligibility(request)"
+    },
+    {
+        "File":  "services\\premium-engine\\app\\main.py",
+        "Line":  12,
+        "Method":  "POST",
+        "Declaration":  "@app.post(\"/api/v1/premium/quote\")",
+        "APIKeyReference":  true,
+        "ResponseModelReference":  false,
+        "ValidationReference":  false,
+        "Context":  "@app.post(\"/api/v1/premium/quote\")\ndef premium_quote(request: PremiumRequest, _: bool = Depends(require_api_key)):\n    return calculate_premium(request)\n\n@app.post(\"/api/v1/eligibility/policy\")\ndef policy_eligibility(request: PolicyEligibilityRequest, _: bool = Depends(require_api_key)):\n    return check_policy_eligibility(request)\n\n@app.post(\"/api/v1/eligibility/claim\")\ndef claim_eligibility(request: ClaimEligibilityRequest, _: bool = Depends(require_api_key)):\n    return check_claim_eligibility(request)"
+    },
+    {
+        "File":  "services\\premium-engine\\app\\main.py",
+        "Line":  16,
+        "Method":  "POST",
+        "Declaration":  "@app.post(\"/api/v1/eligibility/policy\")",
+        "APIKeyReference":  true,
+        "ResponseModelReference":  false,
+        "ValidationReference":  false,
+        "Context":  "@app.post(\"/api/v1/eligibility/policy\")\ndef policy_eligibility(request: PolicyEligibilityRequest, _: bool = Depends(require_api_key)):\n    return check_policy_eligibility(request)\n\n@app.post(\"/api/v1/eligibility/claim\")\ndef claim_eligibility(request: ClaimEligibilityRequest, _: bool = Depends(require_api_key)):\n    return check_claim_eligibility(request)"
+    },
+    {
+        "File":  "services\\premium-engine\\app\\main.py",
+        "Line":  20,
+        "Method":  "POST",
+        "Declaration":  "@app.post(\"/api/v1/eligibility/claim\")",
+        "APIKeyReference":  true,
+        "ResponseModelReference":  false,
+        "ValidationReference":  false,
+        "Context":  "@app.post(\"/api/v1/eligibility/claim\")\ndef claim_eligibility(request: ClaimEligibilityRequest, _: bool = Depends(require_api_key)):\n    return check_claim_eligibility(request)"
+    }
+]

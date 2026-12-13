@@ -1,0 +1,67 @@
+﻿INSURECORE ASSESSMENT 14
+FINAL DEPLOYMENT VERIFICATION
+
+Date: 2026-12-13 15:37:24 +05:30
+
+Proxy:
+Container: insurecore-a14-proxy
+Health: healthy
+Host: 127.0.0.1:13080
+Nginx syntax: validated
+
+Security headers:
+
+Header                 Present Value                           Result
+------                 ------- -----                           ------
+X-Content-Type-Options    True nosniff                         PASS  
+X-Frame-Options           True SAMEORIGIN                      PASS  
+Referrer-Policy           True strict-origin-when-cross-origin PASS  
+X-XSS-Protection          True 0                               PASS  
+
+
+
+
+Routing:
+
+Test                    URL                                        StatusCode Result
+----                    ---                                        ---------- ------
+Proxy health            http://127.0.0.1:13080/nginx-health               200 PASS  
+Frontend proxy          http://127.0.0.1:13080/                           200 PASS  
+Backend proxy live      http://127.0.0.1:13080/api/v1/health/live         200 PASS  
+Backend proxy readiness http://127.0.0.1:13080/api/v1/health/ready        200 PASS  
+Direct frontend         http://127.0.0.1:13090/                           200 PASS  
+Direct backend          http://127.0.0.1:14090/api/v1/health/live         200 PASS  
+
+
+
+
+Infrastructure:
+
+Container                State   Result
+---------                -----   ------
+insurecore-a09-frontend  running PASS  
+insurecore-a09-backend   running PASS  
+insurecore-a09-premium   running PASS  
+insurecore-a09-analytics running PASS  
+insurecore-a09-redis     running PASS  
+insurecore-postgres      running PASS  
+
+
+
+
+PostgreSQL volume:
+insurecore_postgres_data - verified
+
+Rollback:
+docs/ASSESSMENT-14-ROLLBACK-PROCEDURE.md
+
+Limitations:
+- Localhost deployment only.
+- HTTPS/TLS not configured.
+- No public domain configured.
+- No cloud deployment performed.
+- Backend readiness HTTP 200 does not prove database or Redis connectivity.
+
+Security header failures: 0
+Routing failures: 0
+Infrastructure failures: 0

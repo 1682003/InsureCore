@@ -1,0 +1,107 @@
+﻿{
+  "project": "InsureCore",
+  "assessment": 12,
+  "title": "Claims and Policy Testing",
+  "test_data": "Synthetic only",
+  "areas": [
+    {
+      "name": "Frontend",
+      "checks": [
+        "Frontend regression tests",
+        "Coverage validation",
+        "Role presentation",
+        "Production build"
+      ]
+    },
+    {
+      "name": "Backend",
+      "checks": [
+        "Authentication",
+        "Authorization",
+        "Input validation",
+        "Request IDs",
+        "Error handling",
+        "Policy API",
+        "Claims API",
+        "Premium integration",
+        "Claims workflow",
+        "Settlement workflow",
+        "Integration adapters"
+      ]
+    },
+    {
+      "name": "Authentication",
+      "checks": [
+        "Registration",
+        "Login",
+        "Refresh token rotation",
+        "Logout",
+        "Invalid token",
+        "Privileged registration rejection",
+        "Session revocation"
+      ]
+    },
+    {
+      "name": "Claims workflow",
+      "checks": [
+        "Claim intake",
+        "Policy eligibility",
+        "Coverage boundary",
+        "Event date boundary",
+        "Exclusion validation",
+        "Idempotency",
+        "State transitions",
+        "Audit history"
+      ]
+    },
+    {
+      "name": "Settlement",
+      "checks": [
+        "Approved claim settlement",
+        "Duplicate settlement prevention",
+        "Settlement persistence",
+        "Idempotency replay",
+        "Unauthorized settlement"
+      ]
+    },
+    {
+      "name": "Database",
+      "checks": [
+        "Migration verification",
+        "Foreign key integrity",
+        "Orphan policy check",
+        "Orphan claim check",
+        "Schema verification"
+      ]
+    },
+    {
+      "name": "Premium engine",
+      "checks": [
+        "Premium calculation",
+        "Input validation",
+        "Policy eligibility",
+        "Claim eligibility",
+        "Boundary conditions"
+      ]
+    },
+    {
+      "name": "Claims analytics",
+      "checks": [
+        "Summary",
+        "Status breakdown",
+        "Monthly trend",
+        "Severity breakdown",
+        "Product summary",
+        "API key validation"
+      ]
+    },
+    {
+      "name": "Security",
+      "checks": [
+        "Production dependency audit",
+        "Authorization regression",
+        "Input validation regression"
+      ]
+    }
+  ]
+}

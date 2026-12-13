@@ -1,0 +1,11 @@
+﻿{
+    "ExpressDeclarations":  36,
+    "ExpressAuthReferences":  13,
+    "ExpressAuthorizationReferences":  16,
+    "ExpressValidationReferences":  16,
+    "ExpressIdempotencyReferences":  2,
+    "PythonDeclarations":  10,
+    "PythonAPIKeyReferences":  10,
+    "PythonResponseModelReferences":  0,
+    "PythonValidationReferences":  0
+}

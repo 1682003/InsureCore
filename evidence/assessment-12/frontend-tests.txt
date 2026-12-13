@@ -1,0 +1,33 @@
+﻿
+> insurecore-frontend@1.0.0 test
+> node --test --experimental-test-coverage
+
+Γ£ö accepts minimum coverage (1.8353ms)
+Γ£ö accepts normal coverage (0.2301ms)
+Γ£ö rejects coverage below minimum (1.2456ms)
+Γ£ö rejects coverage above maximum (0.1725ms)
+Γ£ö rejects NaN (0.148ms)
+Γ£ö rejects infinity (0.1777ms)
+Γ£ö declares six required roles (0.1237ms)
+Γ£ö includes policyholder role (0.4741ms)
+Γ£ö includes underwriter role (0.1465ms)
+Γ£ö includes claims officer role (0.1143ms)
+Γ£ö includes finance officer role (0.1506ms)
+Γ£ö includes administrator role (0.0862ms)
+Γ£ö does not include undeclared superuser role (0.0837ms)
+Γä╣ tests 13
+Γä╣ suites 0
+Γä╣ pass 13
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 144.8356
+Γä╣ start of coverage report
+Γä╣ ----------------------------------------------------------
+Γä╣ file      | line % | branch % | funcs % | uncovered lines
+Γä╣ ----------------------------------------------------------
+Γä╣ ----------------------------------------------------------
+Γä╣ all files | 100.00 |   100.00 |  100.00 | 
+Γä╣ ----------------------------------------------------------
+Γä╣ end of coverage report

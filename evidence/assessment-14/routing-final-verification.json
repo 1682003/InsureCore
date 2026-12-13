@@ -1,0 +1,38 @@
+﻿[
+    {
+        "Test":  "Proxy health",
+        "URL":  "http://127.0.0.1:13080/nginx-health",
+        "StatusCode":  200,
+        "Result":  "PASS"
+    },
+    {
+        "Test":  "Frontend proxy",
+        "URL":  "http://127.0.0.1:13080/",
+        "StatusCode":  200,
+        "Result":  "PASS"
+    },
+    {
+        "Test":  "Backend proxy live",
+        "URL":  "http://127.0.0.1:13080/api/v1/health/live",
+        "StatusCode":  200,
+        "Result":  "PASS"
+    },
+    {
+        "Test":  "Backend proxy readiness",
+        "URL":  "http://127.0.0.1:13080/api/v1/health/ready",
+        "StatusCode":  200,
+        "Result":  "PASS"
+    },
+    {
+        "Test":  "Direct frontend",
+        "URL":  "http://127.0.0.1:13090/",
+        "StatusCode":  200,
+        "Result":  "PASS"
+    },
+    {
+        "Test":  "Direct backend",
+        "URL":  "http://127.0.0.1:14090/api/v1/health/live",
+        "StatusCode":  200,
+        "Result":  "PASS"
+    }
+]

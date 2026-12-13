@@ -1,0 +1,558 @@
+﻿
+========== SQL MIGRATION FILES ==========
+E:\InsureCore\backend\src\db\migrations\001_core_insurance_schema.sql
+E:\InsureCore\backend\src\db\migrations\002_identity_security.sql
+E:\InsureCore\backend\src\db\migrations\003_case_insensitive_user_email.sql
+E:\InsureCore\backend\src\db\migrations\004_claims_workflow.sql
+E:\InsureCore\backend\src\db\migrations\005_claim_eligibility_rules.sql
+E:\InsureCore\backend\src\db\migrations\006_insurance_integrations.sql
+E:\InsureCore\backend\src\db\seed\seed.sql
+
+
+========== DATABASE CONFIGURATION REFERENCES ==========
+
+Path                                    LineNumber Line                                                                             
+----                                    ---------- ----                                                                             
+E:\InsureCore\backend\src\db\migrate.js         18 const migrationDirectory = path.join(currentDirectory, "migrations");            
+E:\InsureCore\backend\src\db\migrate.js         20 async function runMigrations() {                                                 
+E:\InsureCore\backend\src\db\migrate.js         25       CREATE TABLE IF NOT EXISTS schema_migrations (                             
+E:\InsureCore\backend\src\db\migrate.js         37         "SELECT version FROM schema_migrations WHERE version = $1",              
+E:\InsureCore\backend\src\db\migrate.js         59           "INSERT INTO schema_migrations(version) VALUES($1)",                   
+E:\InsureCore\backend\src\db\migrate.js         72     console.log("DATABASE MIGRATIONS COMPLETED.");                               
+E:\InsureCore\backend\src\db\migrate.js         79   await runMigrations();                                                         
+E:\InsureCore\backend\src\db\verify.js          21     ["schema_migrations", "SELECT COUNT(*)::int AS count FROM schema_migrations"]
+E:\InsureCore\backend\src\db\verify.js          57     results.schema_migrations < 1                                                
+
+
+
+
+========== EXPRESS ROUTE MOUNTING ==========
+
+Path                                                      LineNumber Line                                                         
+----                                                      ---------- ----                                                         
+E:\InsureCore\backend\src\routes\auth.routes.js                   40 router.use(authLimiter);                                     
+E:\InsureCore\backend\src\routes\claim-workflow.routes.js         12 router.use(authenticate);                                    
+E:\InsureCore\backend\src\routes\claim.routes.js                  10 router.use(authenticate);                                    
+E:\InsureCore\backend\src\routes\index.js                          2 import healthRoutes from "./health.routes.js";               
+E:\InsureCore\backend\src\routes\index.js                          3 import authRoutes from "./auth.routes.js";                   
+E:\InsureCore\backend\src\routes\index.js                          4 import productRoutes from "./product.routes.js";             
+E:\InsureCore\backend\src\routes\index.js                          5 import policyRoutes from "./policy.routes.js";               
+E:\InsureCore\backend\src\routes\index.js                          6 import claimRoutes from "./claim.routes.js";                 
+E:\InsureCore\backend\src\routes\index.js                          7 import claimWorkflowRoutes from "./claim-workflow.routes.js";
+E:\InsureCore\backend\src\routes\index.js                          8 import quoteRoutes from "./quote.routes.js";                 
+E:\InsureCore\backend\src\routes\index.js                          9 import premiumRoutes from "./premium.routes.js";             
+E:\InsureCore\backend\src\routes\index.js                         10 import integrationRoutes from "./integrations.routes.js";    
+E:\InsureCore\backend\src\routes\index.js                         28 router.use("/health", healthRoutes);                         
+E:\InsureCore\backend\src\routes\index.js                         29 router.use("/auth", authRoutes);                             
+E:\InsureCore\backend\src\routes\index.js                         30 router.use("/products", productRoutes);                      
+E:\InsureCore\backend\src\routes\index.js                         31 router.use("/policies", policyRoutes);                       
+E:\InsureCore\backend\src\routes\index.js                         32 router.use("/claims/workflow", claimWorkflowRoutes);         
+E:\InsureCore\backend\src\routes\index.js                         33 router.use("/claims", claimRoutes);                          
+E:\InsureCore\backend\src\routes\index.js                         34 router.use("/quotes", quoteRoutes);                          
+E:\InsureCore\backend\src\routes\index.js                         35 router.use("/premium", premiumRoutes);                       
+E:\InsureCore\backend\src\routes\index.js                         36 router.use("/integrations", integrationRoutes);              
+E:\InsureCore\backend\src\routes\policy.routes.js                 10 router.use(authenticate);                                    
+E:\InsureCore\backend\src\routes\premium.routes.js                14 router.use(authenticate);                                    
+E:\InsureCore\backend\src\app.js                                  12 import apiRoutes from "./routes/index.js";                   
+E:\InsureCore\backend\src\app.js                                  18 app.use(helmet());                                           
+E:\InsureCore\backend\src\app.js                                  20 app.use(cors({                                               
+E:\InsureCore\backend\src\app.js                                  33 app.use(requestIdMiddleware);                                
+E:\InsureCore\backend\src\app.js                                  35 app.use(express.json({                                       
+E:\InsureCore\backend\src\app.js                                  40 app.use(express.urlencoded({                                 
+E:\InsureCore\backend\src\app.js                                  56 app.use("/api/v1", apiRoutes);                               
+E:\InsureCore\backend\src\app.js                                  58 app.use(notFoundHandler);                                    
+E:\InsureCore\backend\src\app.js                                  59 app.use(errorHandler);                                       
+
+
+
+
+========== ROUTE AUTHENTICATION REFERENCES ==========
+
+Path                                                      LineNumber Line                                                                                              
+----                                                      ---------- ----                                                                                              
+E:\InsureCore\backend\src\routes\auth.routes.js                    5 import { authenticate } from "../middleware/authenticate.js";                                     
+E:\InsureCore\backend\src\routes\auth.routes.js                    6 import { authorize } from "../middleware/authorize.js";                                           
+E:\InsureCore\backend\src\routes\auth.routes.js                   42 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\auth.routes.js                   60 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\auth.routes.js                   78 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\auth.routes.js                   99 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\auth.routes.js                  101   authenticate,                                                                                   
+E:\InsureCore\backend\src\routes\auth.routes.js                  117 router.get(                                                                                       
+E:\InsureCore\backend\src\routes\auth.routes.js                  119   authenticate,                                                                                   
+E:\InsureCore\backend\src\routes\auth.routes.js                  138 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\auth.routes.js                  140   authenticate,                                                                                   
+E:\InsureCore\backend\src\routes\auth.routes.js                  141   authorize("admin"),                                                                             
+E:\InsureCore\backend\src\routes\claim-workflow.routes.js          6 import { authenticate } from "../middleware/authenticate.js";                                     
+E:\InsureCore\backend\src\routes\claim-workflow.routes.js          7 import { authorize } from "../middleware/authorize.js";                                           
+E:\InsureCore\backend\src\routes\claim-workflow.routes.js         12 router.use(authenticate);                                                                         
+E:\InsureCore\backend\src\routes\claim-workflow.routes.js        239 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\claim-workflow.routes.js        241   authorize("policyholder"),                                                                      
+E:\InsureCore\backend\src\routes\claim-workflow.routes.js        439 router.get(                                                                                       
+E:\InsureCore\backend\src\routes\claim-workflow.routes.js        441   authorize("policyholder", "claims_officer", "finance_officer", "admin"),                        
+E:\InsureCore\backend\src\routes\claim-workflow.routes.js        509 router.get(                                                                                       
+E:\InsureCore\backend\src\routes\claim-workflow.routes.js        511   authorize("policyholder", "claims_officer", "finance_officer", "admin"),                        
+E:\InsureCore\backend\src\routes\claim-workflow.routes.js        572 router.patch(                                                                                     
+E:\InsureCore\backend\src\routes\claim-workflow.routes.js        574   authorize("claims_officer"),                                                                    
+E:\InsureCore\backend\src\routes\claim-workflow.routes.js        756 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\claim-workflow.routes.js        758   authorize("finance_officer"),                                                                   
+E:\InsureCore\backend\src\routes\claim.routes.js                   2 import { authenticate } from "../middleware/authenticate.js";                                     
+E:\InsureCore\backend\src\routes\claim.routes.js                   8 // Demo fixture endpoints are authenticated.                                                      
+E:\InsureCore\backend\src\routes\claim.routes.js                  10 router.use(authenticate);                                                                         
+E:\InsureCore\backend\src\routes\claim.routes.js                  12 router.get("/", (req, res) => {                                                                   
+E:\InsureCore\backend\src\routes\claim.routes.js                  27 router.get("/:claimNumber", (req, res) => {                                                       
+E:\InsureCore\backend\src\routes\health.routes.js                  5 router.get("/live", (req, res) => {                                                               
+E:\InsureCore\backend\src\routes\health.routes.js                 17 router.get("/ready", (req, res) => {                                                              
+E:\InsureCore\backend\src\routes\index.js                         14 router.get("/", (req, res) => {                                                                   
+E:\InsureCore\backend\src\routes\integrations.routes.js            6 import { authenticate } from "../middleware/authenticate.js";                                     
+E:\InsureCore\backend\src\routes\integrations.routes.js            7 import { authorize } from "../middleware/authorize.js";                                           
+E:\InsureCore\backend\src\routes\integrations.routes.js          205 router.get(                                                                                       
+E:\InsureCore\backend\src\routes\integrations.routes.js          207   authenticate,                                                                                   
+E:\InsureCore\backend\src\routes\integrations.routes.js          208   authorize("admin", "underwriter", "finance_officer"),                                           
+E:\InsureCore\backend\src\routes\integrations.routes.js          238 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\integrations.routes.js          240   authenticate,                                                                                   
+E:\InsureCore\backend\src\routes\integrations.routes.js          241   authorize("finance_officer", "admin"),                                                          
+E:\InsureCore\backend\src\routes\integrations.routes.js          330 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\integrations.routes.js          332   authenticate,                                                                                   
+E:\InsureCore\backend\src\routes\integrations.routes.js          333   authorize("admin", "claims_officer", "finance_officer", "agent"),                               
+E:\InsureCore\backend\src\routes\integrations.routes.js          387 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\integrations.routes.js          389   authenticate,                                                                                   
+E:\InsureCore\backend\src\routes\integrations.routes.js          390   authorize("policyholder", "agent", "underwriter", "claims_officer", "admin"),                   
+E:\InsureCore\backend\src\routes\integrations.routes.js          452 router.get(                                                                                       
+E:\InsureCore\backend\src\routes\integrations.routes.js          454   authenticate,                                                                                   
+E:\InsureCore\backend\src\routes\integrations.routes.js          455   authorize("policyholder", "agent", "underwriter", "claims_officer", "finance_officer", "admin"),
+E:\InsureCore\backend\src\routes\integrations.routes.js          493 router.get(                                                                                       
+E:\InsureCore\backend\src\routes\integrations.routes.js          495   authenticate,                                                                                   
+E:\InsureCore\backend\src\routes\integrations.routes.js          496   authorize("admin", "underwriter", "claims_officer", "finance_officer"),                         
+E:\InsureCore\backend\src\routes\integrations.routes.js          534 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\integrations.routes.js          536   authenticate,                                                                                   
+E:\InsureCore\backend\src\routes\integrations.routes.js          537   authorize("admin", "finance_officer"),                                                          
+E:\InsureCore\backend\src\routes\integrations.routes.js          582 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\policy.routes.js                  2 import { authenticate } from "../middleware/authenticate.js";                                     
+E:\InsureCore\backend\src\routes\policy.routes.js                  8 // Demo fixture endpoints are authenticated.                                                      
+E:\InsureCore\backend\src\routes\policy.routes.js                 10 router.use(authenticate);                                                                         
+E:\InsureCore\backend\src\routes\policy.routes.js                 12 router.get("/", (req, res) => {                                                                   
+E:\InsureCore\backend\src\routes\policy.routes.js                 27 router.get("/:policyNumber", (req, res) => {                                                      
+E:\InsureCore\backend\src\routes\premium.routes.js                 2 import { authenticate } from "../middleware/authenticate.js";                                     
+E:\InsureCore\backend\src\routes\premium.routes.js                 3 import { authorize } from "../middleware/authorize.js";                                           
+E:\InsureCore\backend\src\routes\premium.routes.js                14 router.use(authenticate);                                                                         
+E:\InsureCore\backend\src\routes\premium.routes.js                16 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\premium.routes.js                18   authorize("policyholder", "agent", "underwriter", "admin"),                                     
+E:\InsureCore\backend\src\routes\premium.routes.js                44 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\premium.routes.js                46   authorize("underwriter", "admin"),                                                              
+E:\InsureCore\backend\src\routes\premium.routes.js                71 router.post(                                                                                      
+E:\InsureCore\backend\src\routes\premium.routes.js                73   authorize("claims_officer", "underwriter", "admin"),                                            
+E:\InsureCore\backend\src\routes\product.routes.js                 6 router.get("/", (req, res) => {                                                                   
+E:\InsureCore\backend\src\routes\product.routes.js                20 router.get("/:code", (req, res) => {                                                              
+E:\InsureCore\backend\src\routes\quote.routes.js                   8 router.post("/", validate(createQuoteSchema), (req, res) => {                                     
+
+
+
+
+========== OPENAPI GENERATOR KEY LOGIC ==========
+
+  scripts\generate-assessment13-api-docs.mjs:44:}
+  scripts\generate-assessment13-api-docs.mjs:45:
+> scripts\generate-assessment13-api-docs.mjs:46:function toOpenApiPath(route) {
+> scripts\generate-assessment13-api-docs.mjs:47:    return route
+  scripts\generate-assessment13-api-docs.mjs:48:        .replace(/:([A-Za-z0-9_]+)/g, "{$1}")
+  scripts\generate-assessment13-api-docs.mjs:49:        .replace(/\*/g, "{wildcard}");
+  scripts\generate-assessment13-api-docs.mjs:52:function titleCase(value) {
+  scripts\generate-assessment13-api-docs.mjs:53:    return value
+> scripts\generate-assessment13-api-docs.mjs:54:        .replace(/\.routes?\.js$/, "")
+  scripts\generate-assessment13-api-docs.mjs:55:        .replace(/[-_.]/g, " ")
+  scripts\generate-assessment13-api-docs.mjs:56:        .replace(/\b\w/g, c => c.toUpperCase());
+  scripts\generate-assessment13-api-docs.mjs:57:}
+  scripts\generate-assessment13-api-docs.mjs:58:
+> scripts\generate-assessment13-api-docs.mjs:59:const routeRoot = path.join(root, "backend", "src", "routes");
+> scripts\generate-assessment13-api-docs.mjs:60:const routeFiles = walk(routeRoot, [".js", ".mjs"]);
+  scripts\generate-assessment13-api-docs.mjs:61:
+> scripts\generate-assessment13-api-docs.mjs:62:const routeImports = new Map();
+> scripts\generate-assessment13-api-docs.mjs:63:const mountEdges = [];
+  scripts\generate-assessment13-api-docs.mjs:64:
+> scripts\generate-assessment13-api-docs.mjs:65:for (const file of routeFiles) {
+  scripts\generate-assessment13-api-docs.mjs:66:    const source = read(file);
+  scripts\generate-assessment13-api-docs.mjs:67:
+  scripts\generate-assessment13-api-docs.mjs:80:
+  scripts\generate-assessment13-api-docs.mjs:81:        if (fs.existsSync(resolved)) {
+> scripts\generate-assessment13-api-docs.mjs:82:            routeImports.set(variable, resolved);
+  scripts\generate-assessment13-api-docs.mjs:83:        }
+  scripts\generate-assessment13-api-docs.mjs:84:    }
+  scripts\generate-assessment13-api-docs.mjs:85:
+> scripts\generate-assessment13-api-docs.mjs:86:    const mountRegex =
+> scripts\generate-assessment13-api-docs.mjs:87:        /(?:router|app|apiRouter)\.use\s*\(\s*["']([^"']+)["']\s*,\s*([A-Za-z_$][\w$]*)/g;
+  scripts\generate-assessment13-api-docs.mjs:88:
+> scripts\generate-assessment13-api-docs.mjs:89:    while ((match = mountRegex.exec(source)) !== null) {
+  scripts\generate-assessment13-api-docs.mjs:90:        const variable = match[2];
+> scripts\generate-assessment13-api-docs.mjs:91:        const target = routeImports.get(variable);
+  scripts\generate-assessment13-api-docs.mjs:92:
+  scripts\generate-assessment13-api-docs.mjs:93:        if (target) {
+> scripts\generate-assessment13-api-docs.mjs:94:            mountEdges.push({
+  scripts\generate-assessment13-api-docs.mjs:95:                from: file,
+  scripts\generate-assessment13-api-docs.mjs:96:                to: target,
+> scripts\generate-assessment13-api-docs.mjs:97:                prefix: normalizePath(match[1])
+  scripts\generate-assessment13-api-docs.mjs:98:            });
+  scripts\generate-assessment13-api-docs.mjs:99:        }
+  scripts\generate-assessment13-api-docs.mjs:102:
+  scripts\generate-assessment13-api-docs.mjs:103:const appFile = path.join(root, "backend", "src", "app.js");
+> scripts\generate-assessment13-api-docs.mjs:104:const routeIndex = path.join(routeRoot, "index.js");
+  scripts\generate-assessment13-api-docs.mjs:105:
+> scripts\generate-assessment13-api-docs.mjs:106:const apiMounts = [];
+  scripts\generate-assessment13-api-docs.mjs:107:
+> scripts\generate-assessment13-api-docs.mjs:108:for (const file of [appFile, routeIndex]) {
+  scripts\generate-assessment13-api-docs.mjs:109:    if (!fs.existsSync(file)) continue;
+  scripts\generate-assessment13-api-docs.mjs:110:
+  scripts\generate-assessment13-api-docs.mjs:122:    }
+  scripts\generate-assessment13-api-docs.mjs:123:
+> scripts\generate-assessment13-api-docs.mjs:124:    const mountRegex =
+> scripts\generate-assessment13-api-docs.mjs:125:        /(?:app|router|apiRouter)\.use\s*\(\s*["']([^"']+)["']\s*,\s*([A-Za-z_$][\w$]*)/g;
+  scripts\generate-assessment13-api-docs.mjs:126:
+> scripts\generate-assessment13-api-docs.mjs:127:    while ((match = mountRegex.exec(source)) !== null) {
+  scripts\generate-assessment13-api-docs.mjs:128:        const target = imports.get(match[2]);
+  scripts\generate-assessment13-api-docs.mjs:129:
+  scripts\generate-assessment13-api-docs.mjs:130:        if (target && fs.existsSync(target)) {
+> scripts\generate-assessment13-api-docs.mjs:131:            apiMounts.push({
+  scripts\generate-assessment13-api-docs.mjs:132:                file: target,
+> scripts\generate-assessment13-api-docs.mjs:133:                prefix: normalizePath(match[1])
+  scripts\generate-assessment13-api-docs.mjs:134:            });
+  scripts\generate-assessment13-api-docs.mjs:135:        }
+  scripts\generate-assessment13-api-docs.mjs:137:}
+  scripts\generate-assessment13-api-docs.mjs:138:
+> scripts\generate-assessment13-api-docs.mjs:139:const prefixMap = new Map();
+  scripts\generate-assessment13-api-docs.mjs:140:
+> scripts\generate-assessment13-api-docs.mjs:141:function addPrefix(file, prefix) {
+  scripts\generate-assessment13-api-docs.mjs:142:    const key = path.resolve(file);
+> scripts\generate-assessment13-api-docs.mjs:143:    const existing = prefixMap.get(key) ?? [];
+  scripts\generate-assessment13-api-docs.mjs:144:
+> scripts\generate-assessment13-api-docs.mjs:145:    if (!existing.includes(prefix)) {
+> scripts\generate-assessment13-api-docs.mjs:146:        existing.push(prefix);
+> scripts\generate-assessment13-api-docs.mjs:147:        prefixMap.set(key, existing);
+  scripts\generate-assessment13-api-docs.mjs:148:    }
+  scripts\generate-assessment13-api-docs.mjs:149:}
+  scripts\generate-assessment13-api-docs.mjs:150:
+> scripts\generate-assessment13-api-docs.mjs:151:for (const mount of apiMounts) {
+> scripts\generate-assessment13-api-docs.mjs:152:    addPrefix(mount.file, mount.prefix);
+  scripts\generate-assessment13-api-docs.mjs:153:}
+  scripts\generate-assessment13-api-docs.mjs:154:
+  scripts\generate-assessment13-api-docs.mjs:155:for (let pass = 0; pass < 8; pass++) {
+> scripts\generate-assessment13-api-docs.mjs:156:    for (const edge of mountEdges) {
+> scripts\generate-assessment13-api-docs.mjs:157:        const parentPrefixes = prefixMap.get(path.resolve(edge.from)) ?? [];
+  scripts\generate-assessment13-api-docs.mjs:158:
+> scripts\generate-assessment13-api-docs.mjs:159:        for (const parent of parentPrefixes) {
+> scripts\generate-assessment13-api-docs.mjs:160:            addPrefix(edge.to, joinPath(parent, edge.prefix));
+  scripts\generate-assessment13-api-docs.mjs:161:        }
+  scripts\generate-assessment13-api-docs.mjs:162:    }
+  scripts\generate-assessment13-api-docs.mjs:163:}
+  scripts\generate-assessment13-api-docs.mjs:164:
+> scripts\generate-assessment13-api-docs.mjs:165:const expressRoutes = [];
+  scripts\generate-assessment13-api-docs.mjs:166:
+> scripts\generate-assessment13-api-docs.mjs:167:for (const file of routeFiles) {
+  scripts\generate-assessment13-api-docs.mjs:168:    const source = read(file);
+  scripts\generate-assessment13-api-docs.mjs:169:
+> scripts\generate-assessment13-api-docs.mjs:170:    const routeRegex =
+> scripts\generate-assessment13-api-docs.mjs:171:        /\b(?:router|app)\.(get|post|put|patch|delete|options|head)\s*\(\s*["'`]([^"'`]+)["'`]/g;
+  scripts\generate-assessment13-api-docs.mjs:172:
+  scripts\generate-assessment13-api-docs.mjs:173:    let match;
+  scripts\generate-assessment13-api-docs.mjs:174:
+> scripts\generate-assessment13-api-docs.mjs:175:    while ((match = routeRegex.exec(source)) !== null) {
+  scripts\generate-assessment13-api-docs.mjs:176:        const method = match[1].toLowerCase();
+  scripts\generate-assessment13-api-docs.mjs:177:        const localPath = normalizePath(match[2]);
+  scripts\generate-assessment13-api-docs.mjs:178:
+> scripts\generate-assessment13-api-docs.mjs:179:        const prefixes = prefixMap.get(path.resolve(file)) ?? [];
+  scripts\generate-assessment13-api-docs.mjs:180:
+> scripts\generate-assessment13-api-docs.mjs:181:        const actualPrefixes = prefixes.length ? prefixes : [""];
+  scripts\generate-assessment13-api-docs.mjs:182:
+> scripts\generate-assessment13-api-docs.mjs:183:        for (const prefix of actualPrefixes) {
+> scripts\generate-assessment13-api-docs.mjs:184:            const fullPath = prefix
+> scripts\generate-assessment13-api-docs.mjs:185:                ? joinPath(prefix, localPath)
+  scripts\generate-assessment13-api-docs.mjs:186:                : localPath;
+  scripts\generate-assessment13-api-docs.mjs:187:
+  scripts\generate-assessment13-api-docs.mjs:188:            const relativeFile = path.relative(root, file).replace(/\\/g, "/");
+  scripts\generate-assessment13-api-docs.mjs:189:
+> scripts\generate-assessment13-api-docs.mjs:190:            expressRoutes.push({
+  scripts\generate-assessment13-api-docs.mjs:191:                method,
+  scripts\generate-assessment13-api-docs.mjs:192:                path: fullPath,
+  scripts\generate-assessment13-api-docs.mjs:193:                openapiPath: toOpenApiPath(fullPath),
+  scripts\generate-assessment13-api-docs.mjs:194:                source: relativeFile,
+> scripts\generate-assessment13-api-docs.mjs:195:                sourceRoute: localPath,
+  scripts\generate-assessment13-api-docs.mjs:196:                tag: titleCase(path.basename(file)),
+> scripts\generate-assessment13-api-docs.mjs:197:                mountResolved: prefixes.length > 0
+  scripts\generate-assessment13-api-docs.mjs:198:            });
+  scripts\generate-assessment13-api-docs.mjs:199:        }
+  scripts\generate-assessment13-api-docs.mjs:201:}
+  scripts\generate-assessment13-api-docs.mjs:202:
+> scripts\generate-assessment13-api-docs.mjs:203:const uniqueExpress = [
+  scripts\generate-assessment13-api-docs.mjs:204:    ...new Map(
+> scripts\generate-assessment13-api-docs.mjs:205:        expressRoutes.map(r => [
+  scripts\generate-assessment13-api-docs.mjs:206:            `${r.method} ${r.path} ${r.source}`,
+  scripts\generate-assessment13-api-docs.mjs:207:            r
+  scripts\generate-assessment13-api-docs.mjs:212:);
+  scripts\generate-assessment13-api-docs.mjs:213:
+> scripts\generate-assessment13-api-docs.mjs:214:if (!uniqueExpress.length) {
+> scripts\generate-assessment13-api-docs.mjs:215:    throw new Error("No Express route declarations discovered. Refusing to generate empty API documentation.");
+  scripts\generate-assessment13-api-docs.mjs:216:}
+  scripts\generate-assessment13-api-docs.mjs:217:
+> scripts\generate-assessment13-api-docs.mjs:218:const expressPaths = {};
+  scripts\generate-assessment13-api-docs.mjs:219:
+> scripts\generate-assessment13-api-docs.mjs:220:for (const route of uniqueExpress) {
+> scripts\generate-assessment13-api-docs.mjs:221:    const p = route.openapiPath;
+  scripts\generate-assessment13-api-docs.mjs:222:
+> scripts\generate-assessment13-api-docs.mjs:223:    expressPaths[p] ??= {};
+  scripts\generate-assessment13-api-docs.mjs:224:
+  scripts\generate-assessment13-api-docs.mjs:225:    const operationId =
+> scripts\generate-assessment13-api-docs.mjs:226:        `${route.method}_${p}`
+  scripts\generate-assessment13-api-docs.mjs:227:            .replace(/[{}]/g, "")
+  scripts\generate-assessment13-api-docs.mjs:228:            .replace(/[^A-Za-z0-9]+/g, "_")
+  scripts\generate-assessment13-api-docs.mjs:229:            .replace(/^_|_$/g, "");
+  scripts\generate-assessment13-api-docs.mjs:230:
+> scripts\generate-assessment13-api-docs.mjs:231:    expressPaths[p][route.method] = {
+  scripts\generate-assessment13-api-docs.mjs:232:        operationId,
+> scripts\generate-assessment13-api-docs.mjs:233:        tags: [route.tag],
+> scripts\generate-assessment13-api-docs.mjs:234:        summary: `${route.method.toUpperCase()} ${route.path}`,
+  scripts\generate-assessment13-api-docs.mjs:235:        description:
+> scripts\generate-assessment13-api-docs.mjs:236:            `Source: ${route.source}. ` +
+> scripts\generate-assessment13-api-docs.mjs:237:            `Declared route: ${route.sourceRoute}. ` +
+> scripts\generate-assessment13-api-docs.mjs:238:            (route.mountResolved
+> scripts\generate-assessment13-api-docs.mjs:239:                ? "Mount prefix resolved from application/router imports."
+> scripts\generate-assessment13-api-docs.mjs:240:                : "Mount prefix could not be resolved automatically; verify against application mounting."),
+  scripts\generate-assessment13-api-docs.mjs:241:        responses: {
+  scripts\generate-assessment13-api-docs.mjs:242:            "200": {
+  scripts\generate-assessment13-api-docs.mjs:265:            }
+  scripts\generate-assessment13-api-docs.mjs:266:        },
+> scripts\generate-assessment13-api-docs.mjs:267:        "x-source-file": route.source,
+> scripts\generate-assessment13-api-docs.mjs:268:        "x-source-route": route.sourceRoute,
+> scripts\generate-assessment13-api-docs.mjs:269:        "x-mount-prefix-resolved": route.mountResolved
+  scripts\generate-assessment13-api-docs.mjs:270:    };
+  scripts\generate-assessment13-api-docs.mjs:271:}
+  scripts\generate-assessment13-api-docs.mjs:272:
+> scripts\generate-assessment13-api-docs.mjs:273:const expressSpec = {
+  scripts\generate-assessment13-api-docs.mjs:274:    openapi: "3.1.0",
+  scripts\generate-assessment13-api-docs.mjs:275:    info: {
+  scripts\generate-assessment13-api-docs.mjs:277:        version: "1.0.0",
+  scripts\generate-assessment13-api-docs.mjs:278:        description:
+> scripts\generate-assessment13-api-docs.mjs:279:            "Source-derived API route inventory for the InsureCore synthetic insurance platform. " +
+> scripts\generate-assessment13-api-docs.mjs:280:            "Response schemas and route-level authorization must be verified against implementation."
+  scripts\generate-assessment13-api-docs.mjs:281:    },
+  scripts\generate-assessment13-api-docs.mjs:282:    servers: [
+  scripts\generate-assessment13-api-docs.mjs:283:        {
+  scripts\generate-assessment13-api-docs.mjs:284:            url: "http://127.0.0.1:14090/api/v1",
+> scripts\generate-assessment13-api-docs.mjs:285:            description: "Local Docker deployment. Verify individual paths and mount prefixes."
+  scripts\generate-assessment13-api-docs.mjs:286:        },
+  scripts\generate-assessment13-api-docs.mjs:287:        {
+  scripts\generate-assessment13-api-docs.mjs:290:        }
+  scripts\generate-assessment13-api-docs.mjs:291:    ],
+> scripts\generate-assessment13-api-docs.mjs:292:    tags: [...new Set(uniqueExpress.map(r => r.tag))].map(name => ({
+  scripts\generate-assessment13-api-docs.mjs:293:        name,
+  scripts\generate-assessment13-api-docs.mjs:294:        description: `${name} API operations`
+  scripts\generate-assessment13-api-docs.mjs:295:    })),
+  scripts\generate-assessment13-api-docs.mjs:296:    components: {
+> scripts\generate-assessment13-api-docs.mjs:297:        securitySchemes: {
+> scripts\generate-assessment13-api-docs.mjs:298:            bearerAuth: {
+  scripts\generate-assessment13-api-docs.mjs:299:                type: "http",
+  scripts\generate-assessment13-api-docs.mjs:300:                scheme: "bearer",
+  scripts\generate-assessment13-api-docs.mjs:321:        }
+  scripts\generate-assessment13-api-docs.mjs:322:    },
+> scripts\generate-assessment13-api-docs.mjs:323:    paths: expressPaths
+  scripts\generate-assessment13-api-docs.mjs:324:};
+  scripts\generate-assessment13-api-docs.mjs:325:
+> scripts\generate-assessment13-api-docs.mjs:326:fs.writeFileSync(
+> scripts\generate-assessment13-api-docs.mjs:327:    path.join(output, "express-openapi.json"),
+> scripts\generate-assessment13-api-docs.mjs:328:    JSON.stringify(expressSpec, null, 2)
+  scripts\generate-assessment13-api-docs.mjs:329:);
+  scripts\generate-assessment13-api-docs.mjs:330:
+> scripts\generate-assessment13-api-docs.mjs:331:const expressInventory = uniqueExpress.map((r, index) => ({
+  scripts\generate-assessment13-api-docs.mjs:332:    id: index + 1,
+  scripts\generate-assessment13-api-docs.mjs:333:    method: r.method.toUpperCase(),
+  scripts\generate-assessment13-api-docs.mjs:336:    source: r.source,
+  scripts\generate-assessment13-api-docs.mjs:337:    tag: r.tag,
+> scripts\generate-assessment13-api-docs.mjs:338:    mountResolved: r.mountResolved
+  scripts\generate-assessment13-api-docs.mjs:339:}));
+  scripts\generate-assessment13-api-docs.mjs:340:
+> scripts\generate-assessment13-api-docs.mjs:341:fs.writeFileSync(
+> scripts\generate-assessment13-api-docs.mjs:342:    path.join(output, "express-endpoint-inventory.json"),
+> scripts\generate-assessment13-api-docs.mjs:343:    JSON.stringify(expressInventory, null, 2)
+  scripts\generate-assessment13-api-docs.mjs:344:);
+  scripts\generate-assessment13-api-docs.mjs:345:
+> scripts\generate-assessment13-api-docs.mjs:346:const expressMarkdown = [
+> scripts\generate-assessment13-api-docs.mjs:347:    "# InsureCore Express API Inventory",
+  scripts\generate-assessment13-api-docs.mjs:348:    "",
+  scripts\generate-assessment13-api-docs.mjs:349:    `Generated: ${new Date().toISOString()}`,
+  scripts\generate-assessment13-api-docs.mjs:350:    "",
+> scripts\generate-assessment13-api-docs.mjs:351:    `Total discovered route declarations: ${expressInventory.length}`,
+  scripts\generate-assessment13-api-docs.mjs:352:    "",
+> scripts\generate-assessment13-api-docs.mjs:353:    "| # | Method | Path | Source | Mount resolved |",
+  scripts\generate-assessment13-api-docs.mjs:354:    "|---:|---|---|---|---|",
+> scripts\generate-assessment13-api-docs.mjs:355:    ...expressInventory.map(r =>
+> scripts\generate-assessment13-api-docs.mjs:356:        `| ${r.id} | ${r.method} | \`${r.path}\` | \`${r.source}\` | ${r.mountResolved ? "Yes" : "Needs review"} |`
+  scripts\generate-assessment13-api-docs.mjs:357:    ),
+  scripts\generate-assessment13-api-docs.mjs:358:    "",
+  scripts\generate-assessment13-api-docs.mjs:359:    "## Verification notes",
+  scripts\generate-assessment13-api-docs.mjs:360:    "",
+> scripts\generate-assessment13-api-docs.mjs:361:    "- Inventory is generated from route declarations.",
+> scripts\generate-assessment13-api-docs.mjs:362:    "- Mount prefixes are resolved from discovered imports and router.use calls.",
+> scripts\generate-assessment13-api-docs.mjs:363:    "- Entries marked Needs review must be checked against app mounting.",
+> scripts\generate-assessment13-api-docs.mjs:364:    "- This inventory does not prove route runtime availability.",
+> scripts\generate-assessment13-api-docs.mjs:365:    "- It does not infer authentication or role restrictions from route declarations."
+  scripts\generate-assessment13-api-docs.mjs:366:].join("\n");
+  scripts\generate-assessment13-api-docs.mjs:367:
+> scripts\generate-assessment13-api-docs.mjs:368:fs.writeFileSync(
+> scripts\generate-assessment13-api-docs.mjs:369:    path.join(output, "EXPRESS-ENDPOINT-INVENTORY.md"),
+> scripts\generate-assessment13-api-docs.mjs:370:    expressMarkdown
+  scripts\generate-assessment13-api-docs.mjs:371:);
+  scripts\generate-assessment13-api-docs.mjs:372:
+  scripts\generate-assessment13-api-docs.mjs:388:
+  scripts\generate-assessment13-api-docs.mjs:389:function serviceSpec(title, description, endpoints) {
+> scripts\generate-assessment13-api-docs.mjs:390:    const paths = {};
+  scripts\generate-assessment13-api-docs.mjs:391:
+> scripts\generate-assessment13-api-docs.mjs:392:    for (const [method, route, summary] of endpoints) {
+> scripts\generate-assessment13-api-docs.mjs:393:        paths[route] ??= {};
+  scripts\generate-assessment13-api-docs.mjs:394:
+> scripts\generate-assessment13-api-docs.mjs:395:        paths[route][method.toLowerCase()] = {
+> scripts\generate-assessment13-api-docs.mjs:396:            operationId: `${method.toLowerCase()}_${route.replace(/[^A-Za-z0-9]+/g, "_")}`,
+  scripts\generate-assessment13-api-docs.mjs:397:            summary,
+  scripts\generate-assessment13-api-docs.mjs:398:            description: "Documented from the previously verified service contract; confirm against current source before external publication.",
+  scripts\generate-assessment13-api-docs.mjs:405:        };
+  scripts\generate-assessment13-api-docs.mjs:406:
+> scripts\generate-assessment13-api-docs.mjs:407:        if (route !== "/health") {
+> scripts\generate-assessment13-api-docs.mjs:408:            paths[route][method.toLowerCase()].security = [
+  scripts\generate-assessment13-api-docs.mjs:409:                { serviceApiKey: [] }
+  scripts\generate-assessment13-api-docs.mjs:410:            ];
+  scripts\generate-assessment13-api-docs.mjs:423:        ],
+  scripts\generate-assessment13-api-docs.mjs:424:        components: {
+> scripts\generate-assessment13-api-docs.mjs:425:            securitySchemes: {
+  scripts\generate-assessment13-api-docs.mjs:426:                serviceApiKey: {
+  scripts\generate-assessment13-api-docs.mjs:427:                    type: "apiKey",
+  scripts\generate-assessment13-api-docs.mjs:431:            }
+  scripts\generate-assessment13-api-docs.mjs:432:        },
+> scripts\generate-assessment13-api-docs.mjs:433:        paths
+  scripts\generate-assessment13-api-docs.mjs:434:    };
+  scripts\generate-assessment13-api-docs.mjs:435:}
+  scripts\generate-assessment13-api-docs.mjs:436:
+> scripts\generate-assessment13-api-docs.mjs:437:fs.writeFileSync(
+  scripts\generate-assessment13-api-docs.mjs:438:    path.join(output, "premium-engine-openapi.json"),
+  scripts\generate-assessment13-api-docs.mjs:439:    JSON.stringify(serviceSpec(
+  scripts\generate-assessment13-api-docs.mjs:444:);
+  scripts\generate-assessment13-api-docs.mjs:445:
+> scripts\generate-assessment13-api-docs.mjs:446:fs.writeFileSync(
+  scripts\generate-assessment13-api-docs.mjs:447:    path.join(output, "claims-analytics-openapi.json"),
+  scripts\generate-assessment13-api-docs.mjs:448:    JSON.stringify(serviceSpec(
+  scripts\generate-assessment13-api-docs.mjs:470:}
+  scripts\generate-assessment13-api-docs.mjs:471:
+> scripts\generate-assessment13-api-docs.mjs:472:for (const route of uniqueExpress) {
+  scripts\generate-assessment13-api-docs.mjs:473:    addPostman(
+> scripts\generate-assessment13-api-docs.mjs:474:        `${route.method.toUpperCase()} ${route.path}`,
+> scripts\generate-assessment13-api-docs.mjs:475:        route.method.toUpperCase(),
+> scripts\generate-assessment13-api-docs.mjs:476:        `{{baseUrl}}${route.path}`,
+> scripts\generate-assessment13-api-docs.mjs:477:        route.method === "post" || route.method === "put" || route.method === "patch"
+  scripts\generate-assessment13-api-docs.mjs:478:            ? [{ key: "Content-Type", value: "application/json" }]
+  scripts\generate-assessment13-api-docs.mjs:479:            : []
+  scripts\generate-assessment13-api-docs.mjs:481:}
+  scripts\generate-assessment13-api-docs.mjs:482:
+> scripts\generate-assessment13-api-docs.mjs:483:for (const [method, route, name] of premiumEndpoints) {
+  scripts\generate-assessment13-api-docs.mjs:484:    addPostman(
+  scripts\generate-assessment13-api-docs.mjs:485:        `Premium Engine - ${name}`,
+  scripts\generate-assessment13-api-docs.mjs:486:        method,
+> scripts\generate-assessment13-api-docs.mjs:487:        `{{premiumBaseUrl}}${route}`,
+> scripts\generate-assessment13-api-docs.mjs:488:        route === "/health" ? [] : [
+  scripts\generate-assessment13-api-docs.mjs:489:            { key: "X-API-Key", value: "{{premiumApiKey}}" },
+  scripts\generate-assessment13-api-docs.mjs:490:            { key: "Content-Type", value: "application/json" }
+  scripts\generate-assessment13-api-docs.mjs:493:}
+  scripts\generate-assessment13-api-docs.mjs:494:
+> scripts\generate-assessment13-api-docs.mjs:495:for (const [method, route, name] of analyticsEndpoints) {
+  scripts\generate-assessment13-api-docs.mjs:496:    addPostman(
+  scripts\generate-assessment13-api-docs.mjs:497:        `Claims Analytics - ${name}`,
+  scripts\generate-assessment13-api-docs.mjs:498:        method,
+> scripts\generate-assessment13-api-docs.mjs:499:        `{{analyticsBaseUrl}}${route}`,
+> scripts\generate-assessment13-api-docs.mjs:500:        route === "/health" ? [] : [
+  scripts\generate-assessment13-api-docs.mjs:501:            { key: "X-API-Key", value: "{{analyticsApiKey}}" },
+  scripts\generate-assessment13-api-docs.mjs:502:            { key: "Content-Type", value: "application/json" }
+  scripts\generate-assessment13-api-docs.mjs:508:    info: {
+  scripts\generate-assessment13-api-docs.mjs:509:        name: "InsureCore Insurance API",
+> scripts\generate-assessment13-api-docs.mjs:510:        description: "Source-derived Express routes and documented Python service endpoints. Supply local credentials through Postman variables.",
+  scripts\generate-assessment13-api-docs.mjs:511:        schema: "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  scripts\generate-assessment13-api-docs.mjs:512:    },
+  scripts\generate-assessment13-api-docs.mjs:522:};
+  scripts\generate-assessment13-api-docs.mjs:523:
+> scripts\generate-assessment13-api-docs.mjs:524:fs.writeFileSync(
+  scripts\generate-assessment13-api-docs.mjs:525:    path.join(output, "insurecore-postman-collection.json"),
+  scripts\generate-assessment13-api-docs.mjs:526:    JSON.stringify(postman, null, 2)
+  scripts\generate-assessment13-api-docs.mjs:549:| Claim transitions | claims_officer |
+  scripts\generate-assessment13-api-docs.mjs:550:| Settlement | finance_officer |
+> scripts\generate-assessment13-api-docs.mjs:551:| Integrations | Role restrictions are enforced by integration routes |
+  scripts\generate-assessment13-api-docs.mjs:552:| Analytics | Service API key required at Python service boundary |
+  scripts\generate-assessment13-api-docs.mjs:553:
+  scripts\generate-assessment13-api-docs.mjs:556:This is a domain-level matrix based on the implemented project contract.
+  scripts\generate-assessment13-api-docs.mjs:557:It is not a claim that every endpoint has been individually verified.
+> scripts\generate-assessment13-api-docs.mjs:558:For exact endpoint permissions, inspect the route middleware and authorization
+  scripts\generate-assessment13-api-docs.mjs:559:checks in the corresponding source file.
+  scripts\generate-assessment13-api-docs.mjs:560:
+  scripts\generate-assessment13-api-docs.mjs:578:`;
+  scripts\generate-assessment13-api-docs.mjs:579:
+> scripts\generate-assessment13-api-docs.mjs:580:fs.writeFileSync(
+  scripts\generate-assessment13-api-docs.mjs:581:    path.join(output, "AUTHENTICATION-AND-RBAC.md"),
+  scripts\generate-assessment13-api-docs.mjs:582:    domainMatrix
+  scripts\generate-assessment13-api-docs.mjs:617:Reusing the same key with different request data must be treated as a conflict.
+  scripts\generate-assessment13-api-docs.mjs:618:
+> scripts\generate-assessment13-api-docs.mjs:619:## Security
+  scripts\generate-assessment13-api-docs.mjs:620:
+  scripts\generate-assessment13-api-docs.mjs:621:Never include passwords, bearer tokens, refresh tokens, API keys, or
+  scripts\generate-assessment13-api-docs.mjs:623:`;
+  scripts\generate-assessment13-api-docs.mjs:624:
+> scripts\generate-assessment13-api-docs.mjs:625:fs.writeFileSync(
+  scripts\generate-assessment13-api-docs.mjs:626:    path.join(output, "ERROR-HANDLING.md"),
+  scripts\generate-assessment13-api-docs.mjs:627:    errors
+  scripts\generate-assessment13-api-docs.mjs:634:## Files
+  scripts\generate-assessment13-api-docs.mjs:635:
+> scripts\generate-assessment13-api-docs.mjs:636:- express-openapi.json
+  scripts\generate-assessment13-api-docs.mjs:637:- premium-engine-openapi.json
+  scripts\generate-assessment13-api-docs.mjs:638:- claims-analytics-openapi.json
+> scripts\generate-assessment13-api-docs.mjs:639:- express-endpoint-inventory.json
+> scripts\generate-assessment13-api-docs.mjs:640:- EXPRESS-ENDPOINT-INVENTORY.md
+  scripts\generate-assessment13-api-docs.mjs:641:- insurecore-postman-collection.json
+  scripts\generate-assessment13-api-docs.mjs:642:- AUTHENTICATION-AND-RBAC.md
+  scripts\generate-assessment13-api-docs.mjs:645:## Important
+  scripts\generate-assessment13-api-docs.mjs:646:
+> scripts\generate-assessment13-api-docs.mjs:647:The Express inventory is extracted from source route declarations.
+> scripts\generate-assessment13-api-docs.mjs:648:Mount resolution is recorded per route.
+  scripts\generate-assessment13-api-docs.mjs:649:
+  scripts\generate-assessment13-api-docs.mjs:650:Generic response descriptions are placeholders, not verified response schemas.
+  scripts\generate-assessment13-api-docs.mjs:655:`;
+  scripts\generate-assessment13-api-docs.mjs:656:
+> scripts\generate-assessment13-api-docs.mjs:657:fs.writeFileSync(path.join(output, "README.md"), readme);
+  scripts\generate-assessment13-api-docs.mjs:658:
+  scripts\generate-assessment13-api-docs.mjs:659:const summary = {
+  scripts\generate-assessment13-api-docs.mjs:660:    generatedAt: new Date().toISOString(),
+> scripts\generate-assessment13-api-docs.mjs:661:    expressRouteDeclarations: uniqueExpress.length,
+> scripts\generate-assessment13-api-docs.mjs:662:    expressPaths: Object.keys(expressPaths).length,
+> scripts\generate-assessment13-api-docs.mjs:663:    resolvedMounts: expressInventory.filter(r => r.mountResolved).length,
+> scripts\generate-assessment13-api-docs.mjs:664:    unresolvedMounts: expressInventory.filter(r => !r.mountResolved).length,
+  scripts\generate-assessment13-api-docs.mjs:665:    premiumEndpoints: premiumEndpoints.length,
+  scripts\generate-assessment13-api-docs.mjs:666:    analyticsEndpoints: analyticsEndpoints.length,
+  scripts\generate-assessment13-api-docs.mjs:669:};
+  scripts\generate-assessment13-api-docs.mjs:670:
+> scripts\generate-assessment13-api-docs.mjs:671:fs.writeFileSync(
+  scripts\generate-assessment13-api-docs.mjs:672:    path.join(output, "generation-summary.json"),
+  scripts\generate-assessment13-api-docs.mjs:673:    JSON.stringify(summary, null, 2)
+
+
+
+
+========== A03 AND A15 DOCUMENTS ==========
+
+
+========== A12 EVIDENCE FILES ==========
+
+FullName                                                                  Length
+--------                                                                  ------
+E:\InsureCore\evidence\assessment-12\assessment-12-final-verification.txt   1888
+E:\InsureCore\evidence\assessment-12\automated-test-inventory.txt            469
+E:\InsureCore\evidence\assessment-12\backend-security-audit.txt               28
+E:\InsureCore\evidence\assessment-12\backend-tests.txt                      9970
+E:\InsureCore\evidence\assessment-12\claims-analytics-pytest.txt             629
+E:\InsureCore\evidence\assessment-12\database-verification.txt               424
+E:\InsureCore\evidence\assessment-12\frontend-build.txt                      592
+E:\InsureCore\evidence\assessment-12\frontend-tests.txt                     1294
+E:\InsureCore\evidence\assessment-12\premium-engine-pytest.txt               627
+E:\InsureCore\evidence\assessment-12\README.md                               495
+
+
+

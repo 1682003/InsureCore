@@ -1,0 +1,124 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "InsureCore Premium Engine API",
+    "version": "1.0.0",
+    "description": "Synthetic premium calculation and eligibility service."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000",
+      "description": "Container/internal service URL; host port depends on deployment."
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "serviceApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key"
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "get__health",
+        "summary": "Health",
+        "description": "Documented from the previously verified service contract; confirm against current source before external publication.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "401": {
+            "description": "Missing or invalid API key, where protected"
+          },
+          "422": {
+            "description": "Request validation error"
+          },
+          "500": {
+            "description": "Unexpected service error"
+          }
+        }
+      }
+    },
+    "/api/v1/premium/quote": {
+      "post": {
+        "operationId": "post__api_v1_premium_quote",
+        "summary": "Premium quote",
+        "description": "Documented from the previously verified service contract; confirm against current source before external publication.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "401": {
+            "description": "Missing or invalid API key, where protected"
+          },
+          "422": {
+            "description": "Request validation error"
+          },
+          "500": {
+            "description": "Unexpected service error"
+          }
+        },
+        "security": [
+          {
+            "serviceApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/eligibility/policy": {
+      "post": {
+        "operationId": "post__api_v1_eligibility_policy",
+        "summary": "Policy eligibility",
+        "description": "Documented from the previously verified service contract; confirm against current source before external publication.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "401": {
+            "description": "Missing or invalid API key, where protected"
+          },
+          "422": {
+            "description": "Request validation error"
+          },
+          "500": {
+            "description": "Unexpected service error"
+          }
+        },
+        "security": [
+          {
+            "serviceApiKey": []
+          }
+        ]
+      }
+    },
+    "/api/v1/eligibility/claim": {
+      "post": {
+        "operationId": "post__api_v1_eligibility_claim",
+        "summary": "Claim eligibility",
+        "description": "Documented from the previously verified service contract; confirm against current source before external publication.",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          },
+          "401": {
+            "description": "Missing or invalid API key, where protected"
+          },
+          "422": {
+            "description": "Request validation error"
+          },
+          "500": {
+            "description": "Unexpected service error"
+          }
+        },
+        "security": [
+          {
+            "serviceApiKey": []
+          }
+        ]
+      }
+    }
+  }
+}

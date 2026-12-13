@@ -1,0 +1,55 @@
+INSURECORE PROJECT 12
+ASSESSMENT 03 — DATABASE FOUNDATION
+
+Date: 2026-12-13 10:15:34
+
+Database:
+PostgreSQL 16
+Database name: insurecore
+Container: insurecore-postgres
+Host port: 55436
+
+Implemented schema:
+- tenants
+- customers
+- insurance_products
+- quote_requests
+- policies
+- claims
+- audit_events
+- schema_migrations
+
+Engineering:
+- UUID primary keys
+- Foreign key relationships
+- Tenant references
+- Unique business identifiers
+- Positive amount constraints
+- Policy effective-date constraints
+- Status checks
+- Query indexes
+- Migration tracking
+- Synthetic seed records
+
+Database records:
+- 1 demonstration tenant
+- 3 customers
+- 4 insurance products
+- 3 policies
+- 3 claims
+
+Database integration:
+- PostgreSQL node driver
+- Migration runner
+- Idempotent synthetic seed statements
+- Verification script
+- Database tests
+
+Limitations:
+- Database authentication is not implemented.
+- Tenant isolation is not yet enforced through PostgreSQL RLS.
+- Application routes still use existing demonstration fixtures.
+- No production financial transactions.
+- No real policyholder data.
+
+This is a local educational database environment.

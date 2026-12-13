@@ -1,0 +1,32 @@
+﻿[
+    {
+        "Container":  "insurecore-a09-frontend",
+        "State":  "running",
+        "Result":  "PASS"
+    },
+    {
+        "Container":  "insurecore-a09-backend",
+        "State":  "running",
+        "Result":  "PASS"
+    },
+    {
+        "Container":  "insurecore-a09-premium",
+        "State":  "running",
+        "Result":  "PASS"
+    },
+    {
+        "Container":  "insurecore-a09-analytics",
+        "State":  "running",
+        "Result":  "PASS"
+    },
+    {
+        "Container":  "insurecore-a09-redis",
+        "State":  "running",
+        "Result":  "PASS"
+    },
+    {
+        "Container":  "insurecore-postgres",
+        "State":  "running",
+        "Result":  "PASS"
+    }
+]

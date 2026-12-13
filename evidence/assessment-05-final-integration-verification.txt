@@ -1,0 +1,19 @@
+Private service configuration loaded.
+Python engine healthy on port 8001.
+Express backend healthy at /.
+Policyholder registration and authentication successful.
+Live authenticated Express-to-Python premium calculation successful.
+Policyholder correctly denied restricted claim eligibility endpoint.
+Backend regression tests and security audit passed.
+Python premium engine tests passed.
+
+INSURECORE — ASSESSMENT 05
+Verification: 2026-12-13 11:26:13
+Express health endpoint: /
+Python premium engine: healthy
+Authenticated premium integration: successful
+Policyholder RBAC denial: HTTP 403
+Premium rules are illustrative synthetic examples.
+No actuarial validation is claimed.
+Services intentionally left running.
+No database reset or Docker volume deletion.

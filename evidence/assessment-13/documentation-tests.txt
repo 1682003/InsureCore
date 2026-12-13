@@ -1,0 +1,18 @@
+﻿Γ£ö Express OpenAPI document exists and uses OpenAPI 3.1 (7.0411ms)
+Γ£ö Express operations have operation IDs and responses (4.3326ms)
+Γ£ö Express endpoint inventory matches OpenAPI operation count (3.523ms)
+Γ£ö Premium engine OpenAPI has documented service endpoints (1.0329ms)
+Γ£ö Claims analytics OpenAPI has documented analytics endpoints (1.3863ms)
+Γ£ö Postman collection contains all generated API requests (2.2394ms)
+Γ£ö Postman collection contains no hardcoded credentials (1.0802ms)
+Γ£ö Authentication and RBAC documentation exists (0.972ms)
+Γ£ö Error handling documentation exists (1.0712ms)
+Γ£ö Generation summary is internally consistent (1.0942ms)
+Γä╣ tests 10
+Γä╣ suites 0
+Γä╣ pass 10
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 160.9245

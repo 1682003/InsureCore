@@ -1,0 +1,56 @@
+﻿[
+    {
+        "Sequence":  1,
+        "Event":  "Preflight",
+        "Result":  "PASS",
+        "Details":  "Source frontend image identified and temporary port verified free."
+    },
+    {
+        "Sequence":  2,
+        "Event":  "Infrastructure baseline",
+        "Result":  "PASS",
+        "Details":  "Seven protected containers running and PostgreSQL volume verified."
+    },
+    {
+        "Sequence":  3,
+        "Event":  "Temporary service startup",
+        "Result":  "PASS",
+        "Details":  "Isolated temporary frontend returned HTTP 200."
+    },
+    {
+        "Sequence":  4,
+        "Event":  "Controlled outage",
+        "Result":  "PASS",
+        "Details":  "Temporary frontend container intentionally stopped."
+    },
+    {
+        "Sequence":  5,
+        "Event":  "Outage detection",
+        "Result":  "PASS",
+        "Details":  "HTTP request failed and Docker state was exited."
+    },
+    {
+        "Sequence":  6,
+        "Event":  "Service recovery",
+        "Result":  "PASS",
+        "Details":  "Temporary frontend restarted and returned HTTP 200."
+    },
+    {
+        "Sequence":  7,
+        "Event":  "Evidence capture",
+        "Result":  "RECOVERED",
+        "Details":  "Docker logs captured in separate PowerShell-safe operation."
+    },
+    {
+        "Sequence":  8,
+        "Event":  "Infrastructure preservation",
+        "Result":  "PASS",
+        "Details":  "All seven protected containers and PostgreSQL volume verified."
+    },
+    {
+        "Sequence":  9,
+        "Event":  "Drill cleanup",
+        "Result":  "PASS",
+        "Details":  "Only temporary A15 container removed."
+    }
+]

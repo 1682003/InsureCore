@@ -1,0 +1,23 @@
+﻿
+> insurecore-frontend@1.0.0 build
+> next build
+
+Γû▓ Next.js 16.5.1 (Turbopack)
+Γ£ô Running next.config.ts took 184ms
+
+  Creating an optimized production build ...
+Γ£ô Compiled successfully in 972ms
+  Running TypeScript ...
+  Finished TypeScript in 2.9s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/3) ...
+Γ£ô Generating static pages using 3 workers (3/3) in 261ms
+  Finalizing page optimization ...
+
+Route (app)
+Γöî Γùï /
+Γöö Γùï /_not-found
+
+
+Γùï  (Static)  prerendered as static content
+

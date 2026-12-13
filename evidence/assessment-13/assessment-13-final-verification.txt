@@ -1,0 +1,63 @@
+﻿============================================================
+INSURECORE PROJECT 12
+ASSESSMENT 13 - INSURANCE API DOCUMENTATION
+============================================================
+
+Generated: 2026-12-13 15:25:53 +05:30
+
+Repository: E:\InsureCore
+Branch: assessment/10-git-change-governance
+
+OPENAPI VERSION: 3.1.0
+
+EXPRESS ROUTE DECLARATIONS: 63
+EXPRESS OPENAPI PATHS: 59
+MOUNT PREFIXES RESOLVED: 63
+MOUNT PREFIXES NEED REVIEW: 0
+
+PREMIUM ENGINE ENDPOINTS: 4
+CLAIMS ANALYTICS ENDPOINTS: 6
+POSTMAN REQUESTS: 73
+
+DOCUMENTATION TESTS: PASSED
+JSON STRUCTURAL VALIDATION: PASSED
+
+IMPORTANT LIMITATIONS:
+
+1. Generic response descriptions are not full API response schemas.
+2. Mount prefixes marked unresolved need manual review.
+3. RBAC matrix describes known domain-level restrictions.
+4. Runtime availability is not established by documentation generation.
+5. Python service endpoint contracts must be checked against current source.
+6. Hosted GitHub Actions have not been verified by this local execution.
+7. Synthetic payment adapters do not transfer real money.
+
+GIT STATUS:
+## No commits yet on assessment/10-git-change-governance
+?? .github/
+?? .gitignore
+?? CONTRIBUTING.md
+?? README.md
+?? assessment-07-eligibility-backup-20261213-141345/
+?? audit-results/
+?? backend/
+?? docker-compose.yml
+?? docs/
+?? evidence/
+?? frontend/
+?? scripts/
+?? services/
+?? tests/
+
+SAFETY:
+
+No commit or push performed.
+No Docker containers modified.
+No Docker volumes deleted.
+No database reset performed.
+No existing application routes overwritten.
+No production secrets intentionally written.
+
+RESULT:
+ASSESSMENT 13 DOCUMENTATION GENERATION AND LOCAL VALIDATION PASSED.
+============================================================

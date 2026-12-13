@@ -1,0 +1,22 @@
+services:
+  insurecore-postgres:
+    image: postgres:16-alpine
+    container_name: insurecore-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: insurecore
+      POSTGRES_USER: insurecore_app
+      POSTGRES_PASSWORD: insurecore_local_dev_only
+    ports:
+      - "55436:5432"
+    volumes:
+      - insurecore_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U insurecore_app -d insurecore"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  insurecore_postgres_data:
+    name: insurecore_postgres_data

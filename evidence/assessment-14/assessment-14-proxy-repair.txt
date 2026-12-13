@@ -1,0 +1,33 @@
+﻿INSURECORE A14 - NGINX REPAIR
+
+Date: 2026-12-13 15:35:38
+
+Root cause 1:
+UTF-8 BOM in default.conf.
+Corrected using UTF-8 without BOM.
+
+Root cause 2:
+Proxy was attached to the wrong Docker network.
+Corrected to use existing external network: insurecore-a09-network
+
+Proxy state: running
+Proxy health: starting
+
+HTTP verification:
+
+Test                              URL                                        Status Result
+----                              ---                                        ------ ------
+Nginx health                      http://127.0.0.1:13080/nginx-health           200 PASS  
+Frontend through proxy            http://127.0.0.1:13080/                       200 PASS  
+Backend live health through proxy http://127.0.0.1:13080/api/v1/health/live     200 PASS  
+Backend readiness through proxy   http://127.0.0.1:13080/api/v1/health/ready    200 PASS  
+
+
+
+
+No frontend/backend recreation.
+No PostgreSQL changes.
+No Redis changes.
+No volume deletion.
+No TripSphere changes.
+No commit or push.

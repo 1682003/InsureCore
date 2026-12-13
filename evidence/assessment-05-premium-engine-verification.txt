@@ -1,0 +1,14 @@
+INSURECORE ASSESSMENT 05 VERIFICATION
+Generated: 2026-12-13T10:55:41.4792497+05:30
+Python: Python 3.12.0
+Compilation: PASSED
+Pytest exit code: 0
+
+BENCHMARK
+Iterations: 10000
+Mean ms: 0.004236
+Median ms: 0.0024
+Maximum ms: 1.6076
+Local microbenchmark only; not production load testing.
+
+Limitations: synthetic illustrative rates only; no actuarial validation, claim approval, payment, or database persistence.

@@ -1,0 +1,1686 @@
+﻿{
+    "info":  {
+                 "name":  "InsureCore Insurance API",
+                 "description":  "Source-derived Express routes and documented Python service endpoints. Supply local credentials through Postman variables.",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "variable":  [
+                     {
+                         "key":  "baseUrl",
+                         "value":  "http://127.0.0.1:14090",
+                         "description":  "Local Docker Express backend."
+                     },
+                     {
+                         "key":  "premiumBaseUrl",
+                         "value":  "",
+                         "description":  "Premium Engine is internal to Docker. No host-published port was discovered."
+                     },
+                     {
+                         "key":  "analyticsBaseUrl",
+                         "value":  "",
+                         "description":  "Claims Analytics is internal to Docker. No host-published port was discovered."
+                     },
+                     {
+                         "key":  "accessToken",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "premiumApiKey",
+                         "value":  ""
+                     },
+                     {
+                         "key":  "analyticsApiKey",
+                         "value":  ""
+                     }
+                 ],
+    "item":  [
+                 {
+                     "name":  "GET /api/v1",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/auth/login",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/auth/login",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "auth",
+                                                              "login"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/auth/logout",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/auth/logout",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "auth",
+                                                              "logout"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /api/v1/auth/me",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/auth/me",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "auth",
+                                                              "me"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/auth/refresh",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/auth/refresh",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "auth",
+                                                              "refresh"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/auth/register",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/auth/register",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "auth",
+                                                              "register"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/auth/users",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/auth/users",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "auth",
+                                                              "users"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /api/v1/claims",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/claims",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "claims"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /api/v1/claims/:claimNumber",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/claims/:claimNumber",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "claims",
+                                                              ":claimNumber"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /api/v1/claims/workflow",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/claims/workflow",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "claims",
+                                                              "workflow"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/claims/workflow",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/claims/workflow",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "claims",
+                                                              "workflow"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /api/v1/claims/workflow/:claimNumber",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/claims/workflow/:claimNumber",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "claims",
+                                                              "workflow",
+                                                              ":claimNumber"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/claims/workflow/:claimNumber/settlement",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/claims/workflow/:claimNumber/settlement",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "claims",
+                                                              "workflow",
+                                                              ":claimNumber",
+                                                              "settlement"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "PATCH /api/v1/claims/workflow/:claimNumber/transition",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/claims/workflow/:claimNumber/transition",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "claims",
+                                                              "workflow",
+                                                              ":claimNumber",
+                                                              "transition"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /api/v1/health/live",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/health/live",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "health",
+                                                              "live"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /api/v1/health/ready",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/health/ready",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "health",
+                                                              "ready"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /api/v1/integrations/documents",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/integrations/documents",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "integrations",
+                                                              "documents"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/integrations/documents",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/integrations/documents",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "integrations",
+                                                              "documents"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /api/v1/integrations/events",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/integrations/events",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "integrations",
+                                                              "events"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/integrations/events/:eventId/retry",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/integrations/events/:eventId/retry",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "integrations",
+                                                              "events",
+                                                              ":eventId",
+                                                              "retry"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/integrations/notifications",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/integrations/notifications",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "integrations",
+                                                              "notifications"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/integrations/payments",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/integrations/payments",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "integrations",
+                                                              "payments"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /api/v1/integrations/status",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/integrations/status",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "integrations",
+                                                              "status"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/integrations/webhooks/:provider",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/integrations/webhooks/:provider",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "integrations",
+                                                              "webhooks",
+                                                              ":provider"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /api/v1/policies",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/policies",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "policies"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /api/v1/policies/:policyNumber",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/policies/:policyNumber",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "policies",
+                                                              ":policyNumber"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/premium/eligibility/claim",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/premium/eligibility/claim",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "premium",
+                                                              "eligibility",
+                                                              "claim"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/premium/eligibility/policy",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/premium/eligibility/policy",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "premium",
+                                                              "eligibility",
+                                                              "policy"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/premium/quote",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/premium/quote",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "premium",
+                                                              "quote"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /api/v1/products",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/products",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "products"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /api/v1/products/:code",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/products/:code",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "products",
+                                                              ":code"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /api/v1/quotes",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/api/v1/quotes",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "api",
+                                                              "v1",
+                                                              "quotes"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /auth/login",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/auth/login",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "auth",
+                                                              "login"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /auth/logout",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/auth/logout",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "auth",
+                                                              "logout"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /auth/me",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/auth/me",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "auth",
+                                                              "me"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /auth/refresh",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/auth/refresh",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "auth",
+                                                              "refresh"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /auth/register",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/auth/register",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "auth",
+                                                              "register"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /auth/users",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/auth/users",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "auth",
+                                                              "users"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /claims",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/claims",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "claims"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /claims/:claimNumber",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/claims/:claimNumber",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "claims",
+                                                              ":claimNumber"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /claims/workflow",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/claims/workflow",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "claims",
+                                                              "workflow"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /claims/workflow",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/claims/workflow",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "claims",
+                                                              "workflow"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /claims/workflow/:claimNumber",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/claims/workflow/:claimNumber",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "claims",
+                                                              "workflow",
+                                                              ":claimNumber"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /claims/workflow/:claimNumber/settlement",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/claims/workflow/:claimNumber/settlement",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "claims",
+                                                              "workflow",
+                                                              ":claimNumber",
+                                                              "settlement"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "PATCH /claims/workflow/:claimNumber/transition",
+                     "request":  {
+                                     "method":  "PATCH",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/claims/workflow/:claimNumber/transition",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "claims",
+                                                              "workflow",
+                                                              ":claimNumber",
+                                                              "transition"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /health/live",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/health/live",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "health",
+                                                              "live"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /health/ready",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/health/ready",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "health",
+                                                              "ready"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /integrations/documents",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/integrations/documents",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "integrations",
+                                                              "documents"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /integrations/documents",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/integrations/documents",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "integrations",
+                                                              "documents"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /integrations/events",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/integrations/events",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "integrations",
+                                                              "events"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /integrations/events/:eventId/retry",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/integrations/events/:eventId/retry",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "integrations",
+                                                              "events",
+                                                              ":eventId",
+                                                              "retry"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /integrations/notifications",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/integrations/notifications",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "integrations",
+                                                              "notifications"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /integrations/payments",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/integrations/payments",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "integrations",
+                                                              "payments"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /integrations/status",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/integrations/status",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "integrations",
+                                                              "status"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /integrations/webhooks/:provider",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/integrations/webhooks/:provider",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "integrations",
+                                                              "webhooks",
+                                                              ":provider"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /policies",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/policies",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "policies"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /policies/:policyNumber",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/policies/:policyNumber",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "policies",
+                                                              ":policyNumber"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /premium/eligibility/claim",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/premium/eligibility/claim",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "premium",
+                                                              "eligibility",
+                                                              "claim"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /premium/eligibility/policy",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/premium/eligibility/policy",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "premium",
+                                                              "eligibility",
+                                                              "policy"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /premium/quote",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/premium/quote",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "premium",
+                                                              "quote"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /products",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/products",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "products"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "GET /products/:code",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/products/:code",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "products",
+                                                              ":code"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "POST /quotes",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{baseUrl}}/quotes",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "quotes"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "Premium Engine - Health",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{premiumBaseUrl}}/health",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "{{premiumBaseUrl}}",
+                                                              "health"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "Premium Engine - Premium quote",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "X-API-Key",
+                                                        "value":  "{{premiumApiKey}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{premiumBaseUrl}}/api/v1/premium/quote",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "{{premiumBaseUrl}}",
+                                                              "api",
+                                                              "v1",
+                                                              "premium",
+                                                              "quote"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "Premium Engine - Policy eligibility",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "X-API-Key",
+                                                        "value":  "{{premiumApiKey}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{premiumBaseUrl}}/api/v1/eligibility/policy",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "{{premiumBaseUrl}}",
+                                                              "api",
+                                                              "v1",
+                                                              "eligibility",
+                                                              "policy"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "Premium Engine - Claim eligibility",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "X-API-Key",
+                                                        "value":  "{{premiumApiKey}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{premiumBaseUrl}}/api/v1/eligibility/claim",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "{{premiumBaseUrl}}",
+                                                              "api",
+                                                              "v1",
+                                                              "eligibility",
+                                                              "claim"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "Claims Analytics - Health",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{analyticsBaseUrl}}/health",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "{{analyticsBaseUrl}}",
+                                                              "health"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "Claims Analytics - Claims summary",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "X-API-Key",
+                                                        "value":  "{{analyticsApiKey}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{analyticsBaseUrl}}/api/v1/analytics/claims/summary",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "{{analyticsBaseUrl}}",
+                                                              "api",
+                                                              "v1",
+                                                              "analytics",
+                                                              "claims",
+                                                              "summary"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "Claims Analytics - Status breakdown",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "X-API-Key",
+                                                        "value":  "{{analyticsApiKey}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{analyticsBaseUrl}}/api/v1/analytics/claims/status-breakdown",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "{{analyticsBaseUrl}}",
+                                                              "api",
+                                                              "v1",
+                                                              "analytics",
+                                                              "claims",
+                                                              "status-breakdown"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "Claims Analytics - Monthly trend",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "X-API-Key",
+                                                        "value":  "{{analyticsApiKey}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{analyticsBaseUrl}}/api/v1/analytics/claims/monthly-trend",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "{{analyticsBaseUrl}}",
+                                                              "api",
+                                                              "v1",
+                                                              "analytics",
+                                                              "claims",
+                                                              "monthly-trend"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "Claims Analytics - Severity breakdown",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "X-API-Key",
+                                                        "value":  "{{analyticsApiKey}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{analyticsBaseUrl}}/api/v1/analytics/claims/severity-breakdown",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "{{analyticsBaseUrl}}",
+                                                              "api",
+                                                              "v1",
+                                                              "analytics",
+                                                              "claims",
+                                                              "severity-breakdown"
+                                                          ]
+                                             }
+                                 }
+                 },
+                 {
+                     "name":  "Claims Analytics - Product summary",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "X-API-Key",
+                                                        "value":  "{{analyticsApiKey}}"
+                                                    },
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  {
+                                                 "raw":  "{{analyticsBaseUrl}}/api/v1/analytics/claims/product-summary",
+                                                 "host":  [
+                                                              "{{baseUrl}}"
+                                                          ],
+                                                 "path":  [
+                                                              "{{analyticsBaseUrl}}",
+                                                              "api",
+                                                              "v1",
+                                                              "analytics",
+                                                              "claims",
+                                                              "product-summary"
+                                                          ]
+                                             }
+                                 }
+                 }
+             ]
+}

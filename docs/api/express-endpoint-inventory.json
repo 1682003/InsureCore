@@ -1,0 +1,569 @@
+[
+  {
+    "id": 1,
+    "method": "GET",
+    "path": "/api/v1",
+    "openapiPath": "/api/v1",
+    "source": "backend/src/routes/index.js",
+    "tag": "Index Js",
+    "mountResolved": true
+  },
+  {
+    "id": 2,
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "openapiPath": "/api/v1/auth/login",
+    "source": "backend/src/routes/auth.routes.js",
+    "tag": "Auth",
+    "mountResolved": true
+  },
+  {
+    "id": 3,
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "openapiPath": "/api/v1/auth/logout",
+    "source": "backend/src/routes/auth.routes.js",
+    "tag": "Auth",
+    "mountResolved": true
+  },
+  {
+    "id": 4,
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "openapiPath": "/api/v1/auth/me",
+    "source": "backend/src/routes/auth.routes.js",
+    "tag": "Auth",
+    "mountResolved": true
+  },
+  {
+    "id": 5,
+    "method": "POST",
+    "path": "/api/v1/auth/refresh",
+    "openapiPath": "/api/v1/auth/refresh",
+    "source": "backend/src/routes/auth.routes.js",
+    "tag": "Auth",
+    "mountResolved": true
+  },
+  {
+    "id": 6,
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "openapiPath": "/api/v1/auth/register",
+    "source": "backend/src/routes/auth.routes.js",
+    "tag": "Auth",
+    "mountResolved": true
+  },
+  {
+    "id": 7,
+    "method": "POST",
+    "path": "/api/v1/auth/users",
+    "openapiPath": "/api/v1/auth/users",
+    "source": "backend/src/routes/auth.routes.js",
+    "tag": "Auth",
+    "mountResolved": true
+  },
+  {
+    "id": 8,
+    "method": "GET",
+    "path": "/api/v1/claims",
+    "openapiPath": "/api/v1/claims",
+    "source": "backend/src/routes/claim.routes.js",
+    "tag": "Claim",
+    "mountResolved": true
+  },
+  {
+    "id": 9,
+    "method": "GET",
+    "path": "/api/v1/claims/:claimNumber",
+    "openapiPath": "/api/v1/claims/{claimNumber}",
+    "source": "backend/src/routes/claim.routes.js",
+    "tag": "Claim",
+    "mountResolved": true
+  },
+  {
+    "id": 10,
+    "method": "GET",
+    "path": "/api/v1/claims/workflow",
+    "openapiPath": "/api/v1/claims/workflow",
+    "source": "backend/src/routes/claim-workflow.routes.js",
+    "tag": "Claim Workflow",
+    "mountResolved": true
+  },
+  {
+    "id": 11,
+    "method": "POST",
+    "path": "/api/v1/claims/workflow",
+    "openapiPath": "/api/v1/claims/workflow",
+    "source": "backend/src/routes/claim-workflow.routes.js",
+    "tag": "Claim Workflow",
+    "mountResolved": true
+  },
+  {
+    "id": 12,
+    "method": "GET",
+    "path": "/api/v1/claims/workflow/:claimNumber",
+    "openapiPath": "/api/v1/claims/workflow/{claimNumber}",
+    "source": "backend/src/routes/claim-workflow.routes.js",
+    "tag": "Claim Workflow",
+    "mountResolved": true
+  },
+  {
+    "id": 13,
+    "method": "POST",
+    "path": "/api/v1/claims/workflow/:claimNumber/settlement",
+    "openapiPath": "/api/v1/claims/workflow/{claimNumber}/settlement",
+    "source": "backend/src/routes/claim-workflow.routes.js",
+    "tag": "Claim Workflow",
+    "mountResolved": true
+  },
+  {
+    "id": 14,
+    "method": "PATCH",
+    "path": "/api/v1/claims/workflow/:claimNumber/transition",
+    "openapiPath": "/api/v1/claims/workflow/{claimNumber}/transition",
+    "source": "backend/src/routes/claim-workflow.routes.js",
+    "tag": "Claim Workflow",
+    "mountResolved": true
+  },
+  {
+    "id": 15,
+    "method": "GET",
+    "path": "/api/v1/health/live",
+    "openapiPath": "/api/v1/health/live",
+    "source": "backend/src/routes/health.routes.js",
+    "tag": "Health",
+    "mountResolved": true
+  },
+  {
+    "id": 16,
+    "method": "GET",
+    "path": "/api/v1/health/ready",
+    "openapiPath": "/api/v1/health/ready",
+    "source": "backend/src/routes/health.routes.js",
+    "tag": "Health",
+    "mountResolved": true
+  },
+  {
+    "id": 17,
+    "method": "GET",
+    "path": "/api/v1/integrations/documents",
+    "openapiPath": "/api/v1/integrations/documents",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 18,
+    "method": "POST",
+    "path": "/api/v1/integrations/documents",
+    "openapiPath": "/api/v1/integrations/documents",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 19,
+    "method": "GET",
+    "path": "/api/v1/integrations/events",
+    "openapiPath": "/api/v1/integrations/events",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 20,
+    "method": "POST",
+    "path": "/api/v1/integrations/events/:eventId/retry",
+    "openapiPath": "/api/v1/integrations/events/{eventId}/retry",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 21,
+    "method": "POST",
+    "path": "/api/v1/integrations/notifications",
+    "openapiPath": "/api/v1/integrations/notifications",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 22,
+    "method": "POST",
+    "path": "/api/v1/integrations/payments",
+    "openapiPath": "/api/v1/integrations/payments",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 23,
+    "method": "GET",
+    "path": "/api/v1/integrations/status",
+    "openapiPath": "/api/v1/integrations/status",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 24,
+    "method": "POST",
+    "path": "/api/v1/integrations/webhooks/:provider",
+    "openapiPath": "/api/v1/integrations/webhooks/{provider}",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 25,
+    "method": "GET",
+    "path": "/api/v1/policies",
+    "openapiPath": "/api/v1/policies",
+    "source": "backend/src/routes/policy.routes.js",
+    "tag": "Policy",
+    "mountResolved": true
+  },
+  {
+    "id": 26,
+    "method": "GET",
+    "path": "/api/v1/policies/:policyNumber",
+    "openapiPath": "/api/v1/policies/{policyNumber}",
+    "source": "backend/src/routes/policy.routes.js",
+    "tag": "Policy",
+    "mountResolved": true
+  },
+  {
+    "id": 27,
+    "method": "POST",
+    "path": "/api/v1/premium/eligibility/claim",
+    "openapiPath": "/api/v1/premium/eligibility/claim",
+    "source": "backend/src/routes/premium.routes.js",
+    "tag": "Premium",
+    "mountResolved": true
+  },
+  {
+    "id": 28,
+    "method": "POST",
+    "path": "/api/v1/premium/eligibility/policy",
+    "openapiPath": "/api/v1/premium/eligibility/policy",
+    "source": "backend/src/routes/premium.routes.js",
+    "tag": "Premium",
+    "mountResolved": true
+  },
+  {
+    "id": 29,
+    "method": "POST",
+    "path": "/api/v1/premium/quote",
+    "openapiPath": "/api/v1/premium/quote",
+    "source": "backend/src/routes/premium.routes.js",
+    "tag": "Premium",
+    "mountResolved": true
+  },
+  {
+    "id": 30,
+    "method": "GET",
+    "path": "/api/v1/products",
+    "openapiPath": "/api/v1/products",
+    "source": "backend/src/routes/product.routes.js",
+    "tag": "Product",
+    "mountResolved": true
+  },
+  {
+    "id": 31,
+    "method": "GET",
+    "path": "/api/v1/products/:code",
+    "openapiPath": "/api/v1/products/{code}",
+    "source": "backend/src/routes/product.routes.js",
+    "tag": "Product",
+    "mountResolved": true
+  },
+  {
+    "id": 32,
+    "method": "POST",
+    "path": "/api/v1/quotes",
+    "openapiPath": "/api/v1/quotes",
+    "source": "backend/src/routes/quote.routes.js",
+    "tag": "Quote",
+    "mountResolved": true
+  },
+  {
+    "id": 33,
+    "method": "POST",
+    "path": "/auth/login",
+    "openapiPath": "/auth/login",
+    "source": "backend/src/routes/auth.routes.js",
+    "tag": "Auth",
+    "mountResolved": true
+  },
+  {
+    "id": 34,
+    "method": "POST",
+    "path": "/auth/logout",
+    "openapiPath": "/auth/logout",
+    "source": "backend/src/routes/auth.routes.js",
+    "tag": "Auth",
+    "mountResolved": true
+  },
+  {
+    "id": 35,
+    "method": "GET",
+    "path": "/auth/me",
+    "openapiPath": "/auth/me",
+    "source": "backend/src/routes/auth.routes.js",
+    "tag": "Auth",
+    "mountResolved": true
+  },
+  {
+    "id": 36,
+    "method": "POST",
+    "path": "/auth/refresh",
+    "openapiPath": "/auth/refresh",
+    "source": "backend/src/routes/auth.routes.js",
+    "tag": "Auth",
+    "mountResolved": true
+  },
+  {
+    "id": 37,
+    "method": "POST",
+    "path": "/auth/register",
+    "openapiPath": "/auth/register",
+    "source": "backend/src/routes/auth.routes.js",
+    "tag": "Auth",
+    "mountResolved": true
+  },
+  {
+    "id": 38,
+    "method": "POST",
+    "path": "/auth/users",
+    "openapiPath": "/auth/users",
+    "source": "backend/src/routes/auth.routes.js",
+    "tag": "Auth",
+    "mountResolved": true
+  },
+  {
+    "id": 39,
+    "method": "GET",
+    "path": "/claims",
+    "openapiPath": "/claims",
+    "source": "backend/src/routes/claim.routes.js",
+    "tag": "Claim",
+    "mountResolved": true
+  },
+  {
+    "id": 40,
+    "method": "GET",
+    "path": "/claims/:claimNumber",
+    "openapiPath": "/claims/{claimNumber}",
+    "source": "backend/src/routes/claim.routes.js",
+    "tag": "Claim",
+    "mountResolved": true
+  },
+  {
+    "id": 41,
+    "method": "GET",
+    "path": "/claims/workflow",
+    "openapiPath": "/claims/workflow",
+    "source": "backend/src/routes/claim-workflow.routes.js",
+    "tag": "Claim Workflow",
+    "mountResolved": true
+  },
+  {
+    "id": 42,
+    "method": "POST",
+    "path": "/claims/workflow",
+    "openapiPath": "/claims/workflow",
+    "source": "backend/src/routes/claim-workflow.routes.js",
+    "tag": "Claim Workflow",
+    "mountResolved": true
+  },
+  {
+    "id": 43,
+    "method": "GET",
+    "path": "/claims/workflow/:claimNumber",
+    "openapiPath": "/claims/workflow/{claimNumber}",
+    "source": "backend/src/routes/claim-workflow.routes.js",
+    "tag": "Claim Workflow",
+    "mountResolved": true
+  },
+  {
+    "id": 44,
+    "method": "POST",
+    "path": "/claims/workflow/:claimNumber/settlement",
+    "openapiPath": "/claims/workflow/{claimNumber}/settlement",
+    "source": "backend/src/routes/claim-workflow.routes.js",
+    "tag": "Claim Workflow",
+    "mountResolved": true
+  },
+  {
+    "id": 45,
+    "method": "PATCH",
+    "path": "/claims/workflow/:claimNumber/transition",
+    "openapiPath": "/claims/workflow/{claimNumber}/transition",
+    "source": "backend/src/routes/claim-workflow.routes.js",
+    "tag": "Claim Workflow",
+    "mountResolved": true
+  },
+  {
+    "id": 46,
+    "method": "GET",
+    "path": "/health/live",
+    "openapiPath": "/health/live",
+    "source": "backend/src/routes/health.routes.js",
+    "tag": "Health",
+    "mountResolved": true
+  },
+  {
+    "id": 47,
+    "method": "GET",
+    "path": "/health/ready",
+    "openapiPath": "/health/ready",
+    "source": "backend/src/routes/health.routes.js",
+    "tag": "Health",
+    "mountResolved": true
+  },
+  {
+    "id": 48,
+    "method": "GET",
+    "path": "/integrations/documents",
+    "openapiPath": "/integrations/documents",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 49,
+    "method": "POST",
+    "path": "/integrations/documents",
+    "openapiPath": "/integrations/documents",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 50,
+    "method": "GET",
+    "path": "/integrations/events",
+    "openapiPath": "/integrations/events",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 51,
+    "method": "POST",
+    "path": "/integrations/events/:eventId/retry",
+    "openapiPath": "/integrations/events/{eventId}/retry",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 52,
+    "method": "POST",
+    "path": "/integrations/notifications",
+    "openapiPath": "/integrations/notifications",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 53,
+    "method": "POST",
+    "path": "/integrations/payments",
+    "openapiPath": "/integrations/payments",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 54,
+    "method": "GET",
+    "path": "/integrations/status",
+    "openapiPath": "/integrations/status",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 55,
+    "method": "POST",
+    "path": "/integrations/webhooks/:provider",
+    "openapiPath": "/integrations/webhooks/{provider}",
+    "source": "backend/src/routes/integrations.routes.js",
+    "tag": "Integrations",
+    "mountResolved": true
+  },
+  {
+    "id": 56,
+    "method": "GET",
+    "path": "/policies",
+    "openapiPath": "/policies",
+    "source": "backend/src/routes/policy.routes.js",
+    "tag": "Policy",
+    "mountResolved": true
+  },
+  {
+    "id": 57,
+    "method": "GET",
+    "path": "/policies/:policyNumber",
+    "openapiPath": "/policies/{policyNumber}",
+    "source": "backend/src/routes/policy.routes.js",
+    "tag": "Policy",
+    "mountResolved": true
+  },
+  {
+    "id": 58,
+    "method": "POST",
+    "path": "/premium/eligibility/claim",
+    "openapiPath": "/premium/eligibility/claim",
+    "source": "backend/src/routes/premium.routes.js",
+    "tag": "Premium",
+    "mountResolved": true
+  },
+  {
+    "id": 59,
+    "method": "POST",
+    "path": "/premium/eligibility/policy",
+    "openapiPath": "/premium/eligibility/policy",
+    "source": "backend/src/routes/premium.routes.js",
+    "tag": "Premium",
+    "mountResolved": true
+  },
+  {
+    "id": 60,
+    "method": "POST",
+    "path": "/premium/quote",
+    "openapiPath": "/premium/quote",
+    "source": "backend/src/routes/premium.routes.js",
+    "tag": "Premium",
+    "mountResolved": true
+  },
+  {
+    "id": 61,
+    "method": "GET",
+    "path": "/products",
+    "openapiPath": "/products",
+    "source": "backend/src/routes/product.routes.js",
+    "tag": "Product",
+    "mountResolved": true
+  },
+  {
+    "id": 62,
+    "method": "GET",
+    "path": "/products/:code",
+    "openapiPath": "/products/{code}",
+    "source": "backend/src/routes/product.routes.js",
+    "tag": "Product",
+    "mountResolved": true
+  },
+  {
+    "id": 63,
+    "method": "POST",
+    "path": "/quotes",
+    "openapiPath": "/quotes",
+    "source": "backend/src/routes/quote.routes.js",
+    "tag": "Quote",
+    "mountResolved": true
+  }
+]

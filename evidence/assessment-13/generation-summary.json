@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-12-13T09:55:53.252Z",
+  "expressRouteDeclarations": 63,
+  "expressPaths": 59,
+  "resolvedMounts": 63,
+  "unresolvedMounts": 0,
+  "premiumEndpoints": 4,
+  "analyticsEndpoints": 6,
+  "postmanRequests": 73,
+  "openapiVersion": "3.1.0"
+}

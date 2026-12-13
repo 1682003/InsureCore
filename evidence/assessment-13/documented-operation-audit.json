@@ -1,0 +1,569 @@
+﻿[
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1",
+        "OperationId":  "get_api_v1",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/auth/login",
+        "OperationId":  "post_api_v1_auth_login",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/auth/logout",
+        "OperationId":  "post_api_v1_auth_logout",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1/auth/me",
+        "OperationId":  "get_api_v1_auth_me",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/auth/refresh",
+        "OperationId":  "post_api_v1_auth_refresh",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/auth/register",
+        "OperationId":  "post_api_v1_auth_register",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/auth/users",
+        "OperationId":  "post_api_v1_auth_users",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1/claims",
+        "OperationId":  "get_api_v1_claims",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1/claims/{claimNumber}",
+        "OperationId":  "get_api_v1_claims_claimNumber",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1/claims/workflow",
+        "OperationId":  "get_api_v1_claims_workflow",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/claims/workflow",
+        "OperationId":  "post_api_v1_claims_workflow",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1/claims/workflow/{claimNumber}",
+        "OperationId":  "get_api_v1_claims_workflow_claimNumber",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/claims/workflow/{claimNumber}/settlement",
+        "OperationId":  "post_api_v1_claims_workflow_claimNumber_settlement",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "PATCH",
+        "Path":  "/api/v1/claims/workflow/{claimNumber}/transition",
+        "OperationId":  "patch_api_v1_claims_workflow_claimNumber_transition",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1/health/live",
+        "OperationId":  "get_api_v1_health_live",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1/health/ready",
+        "OperationId":  "get_api_v1_health_ready",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1/integrations/documents",
+        "OperationId":  "get_api_v1_integrations_documents",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/integrations/documents",
+        "OperationId":  "post_api_v1_integrations_documents",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1/integrations/events",
+        "OperationId":  "get_api_v1_integrations_events",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/integrations/events/{eventId}/retry",
+        "OperationId":  "post_api_v1_integrations_events_eventId_retry",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/integrations/notifications",
+        "OperationId":  "post_api_v1_integrations_notifications",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/integrations/payments",
+        "OperationId":  "post_api_v1_integrations_payments",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1/integrations/status",
+        "OperationId":  "get_api_v1_integrations_status",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/integrations/webhooks/{provider}",
+        "OperationId":  "post_api_v1_integrations_webhooks_provider",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1/policies",
+        "OperationId":  "get_api_v1_policies",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1/policies/{policyNumber}",
+        "OperationId":  "get_api_v1_policies_policyNumber",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/premium/eligibility/claim",
+        "OperationId":  "post_api_v1_premium_eligibility_claim",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/premium/eligibility/policy",
+        "OperationId":  "post_api_v1_premium_eligibility_policy",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/premium/quote",
+        "OperationId":  "post_api_v1_premium_quote",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1/products",
+        "OperationId":  "get_api_v1_products",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/api/v1/products/{code}",
+        "OperationId":  "get_api_v1_products_code",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/api/v1/quotes",
+        "OperationId":  "post_api_v1_quotes",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/auth/login",
+        "OperationId":  "post_auth_login",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/auth/logout",
+        "OperationId":  "post_auth_logout",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/auth/me",
+        "OperationId":  "get_auth_me",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/auth/refresh",
+        "OperationId":  "post_auth_refresh",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/auth/register",
+        "OperationId":  "post_auth_register",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/auth/users",
+        "OperationId":  "post_auth_users",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/claims",
+        "OperationId":  "get_claims",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/claims/{claimNumber}",
+        "OperationId":  "get_claims_claimNumber",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/claims/workflow",
+        "OperationId":  "get_claims_workflow",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/claims/workflow",
+        "OperationId":  "post_claims_workflow",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/claims/workflow/{claimNumber}",
+        "OperationId":  "get_claims_workflow_claimNumber",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/claims/workflow/{claimNumber}/settlement",
+        "OperationId":  "post_claims_workflow_claimNumber_settlement",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "PATCH",
+        "Path":  "/claims/workflow/{claimNumber}/transition",
+        "OperationId":  "patch_claims_workflow_claimNumber_transition",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/health/live",
+        "OperationId":  "get_health_live",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/health/ready",
+        "OperationId":  "get_health_ready",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/integrations/documents",
+        "OperationId":  "get_integrations_documents",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/integrations/documents",
+        "OperationId":  "post_integrations_documents",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/integrations/events",
+        "OperationId":  "get_integrations_events",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/integrations/events/{eventId}/retry",
+        "OperationId":  "post_integrations_events_eventId_retry",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/integrations/notifications",
+        "OperationId":  "post_integrations_notifications",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/integrations/payments",
+        "OperationId":  "post_integrations_payments",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/integrations/status",
+        "OperationId":  "get_integrations_status",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/integrations/webhooks/{provider}",
+        "OperationId":  "post_integrations_webhooks_provider",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/policies",
+        "OperationId":  "get_policies",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/policies/{policyNumber}",
+        "OperationId":  "get_policies_policyNumber",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/premium/eligibility/claim",
+        "OperationId":  "post_premium_eligibility_claim",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/premium/eligibility/policy",
+        "OperationId":  "post_premium_eligibility_policy",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/premium/quote",
+        "OperationId":  "post_premium_quote",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/products",
+        "OperationId":  "get_products",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "GET",
+        "Path":  "/products/{code}",
+        "OperationId":  "get_products_code",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    },
+    {
+        "Method":  "POST",
+        "Path":  "/quotes",
+        "OperationId":  "post_quotes",
+        "HasRequestBody":  false,
+        "HasParameters":  true,
+        "HasSecurity":  false,
+        "HasResponses":  true
+    }
+]

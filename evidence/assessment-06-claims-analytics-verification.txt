@@ -1,0 +1,54 @@
+﻿INSURECORE — ASSESSMENT 06
+FASTAPI CLAIMS ANALYTICS
+========================================
+
+Generated: 2026-12-13 13:39:24
+
+Service URL:
+http://127.0.0.1:8004
+
+Process ID:
+26064
+
+IMPLEMENTATION:
+- FastAPI analytics microservice
+- Pydantic request validation
+- API-key authentication
+- Claims financial summary
+- Status distribution
+- Monthly trend
+- Severity distribution
+- Product summary
+- Decimal-based financial aggregation
+- Automated regression tests
+
+LIVE VERIFICATION:
+- Fresh service health: PASS
+- Authenticated claims summary: PASS
+- Total claims validation: PASS
+- Requested amount validation: PASS
+- Settled amount validation: PASS
+- Status breakdown: PASS
+- Monthly trend: PASS
+- Severity breakdown: PASS
+- Product summary: PASS
+- Missing API key rejection: PASS
+- Incorrect API key rejection: PASS
+- Invalid input rejection: PASS
+
+REGRESSION TESTS:
+- Pytest completed successfully.
+- All tests passed.
+
+LIMITATIONS:
+- Synthetic educational data only.
+- No production database integration.
+- No automated claim approval or fraud determination.
+- No production-scale load testing.
+- Service-level API-key authentication only.
+- No user-level RBAC integration.
+- Synthetic calculations are not actuarially validated.
+
+API key deliberately excluded from this evidence.
+
+Existing services on ports 8002 and 8003 were not terminated.

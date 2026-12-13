@@ -1,0 +1,141 @@
+﻿INSURECORE ASSESSMENT 09 - DOCKER VERIFICATION
+================================================
+
+Verification timestamp: 2026-12-13 14:42:45
+
+Docker Compose configuration: VALID
+Docker image build: SUCCESS
+Docker Compose deployment: SUCCESS
+Five application containers: HEALTHY
+
+Frontend HTTP: 200
+Backend liveness: SUCCESS
+Backend readiness: SUCCESS
+Premium Engine health: SUCCESS
+Claims Analytics health: SUCCESS
+Redis response: PONG
+PostgreSQL readiness: SUCCESS
+
+Existing PostgreSQL container: insurecore-postgres
+Existing PostgreSQL volume: insurecore_postgres_data
+
+Compose status:
+NAME                       IMAGE                             COMMAND                  SERVICE            CREATED              STATUS                        PORTS insurecore-a09-analytics   insurecore-a09-claims-analytics   "uvicorn app.main:apΓÇª"   claims-analytics   About a minute ago   Up About a minute (healthy)   8000/tcp insurecore-a09-backend     insurecore-a09-backend            "docker-entrypoint.sΓÇª"   backend            About a minute ago   Up 48 seconds (healthy)       127.0.0.1:14090->4000/tcp insurecore-a09-frontend    insurecore-a09-frontend           "docker-entrypoint.sΓÇª"   frontend           About a minute ago   Up 42 seconds (healthy)       127.0.0.1:13090->3000/tcp insurecore-a09-premium     insurecore-a09-premium-engine     "uvicorn app.main:apΓÇª"   premium-engine     About a minute ago   Up 59 seconds (healthy)       8000/tcp insurecore-a09-redis       redis:7-alpine                    "docker-entrypoint.sΓÇª"   redis              About a minute ago   Up 58 seconds (healthy)       127.0.0.1:16390->6379/tcp
+
+Docker container status:
+insurecore-a09-frontend | Up 42 seconds (healthy) | 127.0.0.1:13090->3000/tcp insurecore-a09-backend | Up 48 seconds (healthy) | 127.0.0.1:14090->4000/tcp insurecore-a09-redis | Up 59 seconds (healthy) | 127.0.0.1:16390->6379/tcp insurecore-a09-analytics | Up About a minute (healthy) | 8000/tcp insurecore-a09-premium | Up About a minute (healthy) | 8000/tcp insurecore-postgres | Up 4 hours (healthy) | 0.0.0.0:55436->5432/tcp, [::]:55436->5432/tcp tripsphere-frontend | Up 10 hours | 0.0.0.0:13311->3000/tcp, [::]:13311->3000/tcp tripsphere-frontend-search-test | Up 10 hours | 127.0.0.1:13332->3000/tcp tripsphere-backend | Up 13 hours (healthy) | 0.0.0.0:14011->4000/tcp, [::]:14011->4000/tcp tripsphere-search | Up 13 hours (healthy) | 0.0.0.0:18003->8002/tcp, [::]:18003->8002/tcp tripsphere-pricing | Up 14 hours (healthy) | 0.0.0.0:18002->8001/tcp, [::]:18002->8001/tcp tripsphere-postgres | Up 15 hours (healthy) | 0.0.0.0:55435->5432/tcp, [::]:55435->5432/tcp tripsphere-redis | Up 15 hours (healthy) | 0.0.0.0:6382->6379/tcp, [::]:6382->6379/tcp
+
+Frontend: http://localhost:13090
+Backend: http://localhost:14090
+
+Existing PostgreSQL data volume preserved.
+TripSphere containers were not intentionally stopped or removed.
+
+Limitations:
+Redis infrastructure is provisioned; automatic job processing
+is not claimed. External payment and notification integrations
+remain simulated. Insurance rates and rules are illustrative.
+This deployment is a local development environment, not a
+production-readiness or compliance certification.
+
+============================================================
+FINAL VERIFICATION UPDATE
+============================================================
+Verification timestamp: 2026-12-13 14:47:45 +05:30
+
+Backend binding:
+HOST=0.0.0.0
+Container port: 4000
+Published host port: 127.0.0.1:14090
+
+Host HTTP verification:
+GET /api/v1/health/live  : HTTP 200 PASS
+GET /api/v1/health/ready : HTTP 200 PASS
+
+Frontend:
+http://127.0.0.1:13090 : HTTP 200 PASS
+
+Container health:
+
+Container                State   Health 
+---------                -----   ------ 
+insurecore-a09-frontend  running healthy
+insurecore-a09-backend   running healthy
+insurecore-a09-redis     running healthy
+insurecore-a09-premium   running healthy
+insurecore-a09-analytics running healthy
+insurecore-postgres      running healthy
+
+
+
+
+PostgreSQL:
+Container: insurecore-postgres
+Persistent volume: 
+Volume preservation: PASS
+
+Redis:
+PING: PONG
+
+Python services:
+Premium engine: HEALTHY
+Claims analytics: HEALTHY
+
+IMPORTANT READINESS LIMITATION:
+The backend readiness endpoint currently reports database and Redis
+as not_configured. HTTP 200 confirms application readiness only;
+it does not prove live backend-to-database or backend-to-Redis
+dependency connectivity.
+
+Previous host-side backend liveness/readiness results that reported
+success without receiving HTTP responses are superseded by this
+verification update.
+
+Docker deployment verification completed without deleting
+containers, PostgreSQL data, or persistent volumes.
+============================================================
+
+============================================================
+A09 FINAL VERIFIED RESULTS
+============================================================
+Timestamp: 2026-12-13 14:49:04 +05:30
+
+Backend:
+HOST=0.0.0.0
+Container port: 4000
+Host port: 127.0.0.1:14090
+Liveness: HTTP 200 PASS
+Readiness: HTTP 200 PASS
+
+Frontend:
+HTTP 200 PASS
+
+Containers:
+
+Container                State   Health 
+---------                -----   ------ 
+insurecore-a09-frontend  running healthy
+insurecore-a09-backend   running healthy
+insurecore-a09-redis     running healthy
+insurecore-a09-premium   running healthy
+insurecore-a09-analytics running healthy
+insurecore-postgres      running healthy
+
+
+
+
+Python premium engine: HTTP 200 PASS
+Python claims analytics: HTTP 200 PASS
+Redis: PONG PASS
+PostgreSQL volume: insurecore_postgres_data PRESERVED
+
+READINESS LIMITATION:
+The backend readiness response reports database and Redis as
+not_configured. Its HTTP 200 response verifies application
+readiness only, not live database or Redis connectivity.
+
+Synthetic integrations remain simulated. This deployment
+verification does not certify production readiness.
+
+No PostgreSQL or TripSphere containers or volumes were deleted.
+============================================================

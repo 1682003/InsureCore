@@ -1,0 +1,37 @@
+.env.docker
+**/.env
+**/.env.*
+!**/.env.example
+**/node_modules/
+**/.next/
+**/.venv/
+**/__pycache__/
+**/.pytest_cache/
+**/*.log
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+# Dependencies and generated files
+node_modules/
+.next/
+coverage/
+.venv/
+__pycache__/
+*.pyc
+# Local backups and generated audit output
+assessment-07-eligibility-backup-*/
+audit-results/
+# Local logs
+*.log
+
+# Temporary repair and assessment backups
+**/repair-backup-*/
+**/*backup-*/
+*.bak
+*.before-date-fix.bak

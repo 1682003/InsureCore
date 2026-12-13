@@ -1,0 +1,31 @@
+INSURECORE — ASSESSMENT 08
+INSURANCE INTEGRATIONS
+============================================
+
+Implementation:
+- Synthetic payment adapter
+- Synthetic notification adapter
+- Document metadata adapter
+- HMAC-SHA256 webhook verification
+- Webhook timestamp validation
+- Persistent integration event records
+- Outbound idempotency
+- Tenant-scoped event history
+- Retry queue metadata
+- Role-protected integration endpoints
+
+Database migration:
+006_insurance_integrations.sql
+
+Automated adapter tests:
+See tests/integration-adapters.test.js
+
+Verification status:
+Pending final execution.
+
+IMPORTANT LIMITATIONS:
+Payments are simulated.
+Email/SMS are simulated.
+Document binaries are not uploaded.
+No automatic background retry worker exists.
+No external provider is connected.

@@ -1,0 +1,488 @@
+﻿[
+    {
+        "Assessment":  "STRUCTURE",
+        "Check":  "frontend",
+        "Status":  "PASS",
+        "Details":  "Path exists."
+    },
+    {
+        "Assessment":  "STRUCTURE",
+        "Check":  "backend",
+        "Status":  "PASS",
+        "Details":  "Path exists."
+    },
+    {
+        "Assessment":  "STRUCTURE",
+        "Check":  "services\\premium-engine",
+        "Status":  "PASS",
+        "Details":  "Path exists."
+    },
+    {
+        "Assessment":  "STRUCTURE",
+        "Check":  "services\\claims-analytics",
+        "Status":  "PASS",
+        "Details":  "Path exists."
+    },
+    {
+        "Assessment":  "STRUCTURE",
+        "Check":  "deployment\\nginx",
+        "Status":  "PASS",
+        "Details":  "Path exists."
+    },
+    {
+        "Assessment":  "STRUCTURE",
+        "Check":  "docs",
+        "Status":  "PASS",
+        "Details":  "Path exists."
+    },
+    {
+        "Assessment":  "STRUCTURE",
+        "Check":  "evidence",
+        "Status":  "PASS",
+        "Details":  "Path exists."
+    },
+    {
+        "Assessment":  "STRUCTURE",
+        "Check":  "scripts",
+        "Status":  "PASS",
+        "Details":  "Path exists."
+    },
+    {
+        "Assessment":  "STRUCTURE",
+        "Check":  ".github\\workflows",
+        "Status":  "PASS",
+        "Details":  "Path exists."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A01",
+        "Status":  "PASS",
+        "Details":  "Assessment document found."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A02",
+        "Status":  "PASS",
+        "Details":  "Assessment document found."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A03",
+        "Status":  "WARNING",
+        "Details":  "No matching assessment document found in inventory."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A04",
+        "Status":  "PASS",
+        "Details":  "Assessment document found."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A05",
+        "Status":  "PASS",
+        "Details":  "Assessment document found."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A06",
+        "Status":  "PASS",
+        "Details":  "Assessment document found."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A07",
+        "Status":  "PASS",
+        "Details":  "Assessment document found."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A08",
+        "Status":  "PASS",
+        "Details":  "Assessment document found."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A09",
+        "Status":  "PASS",
+        "Details":  "Assessment document found."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A10",
+        "Status":  "PASS",
+        "Details":  "Assessment document found."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A11",
+        "Status":  "PASS",
+        "Details":  "Assessment document found."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A12",
+        "Status":  "PASS",
+        "Details":  "Assessment document found."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A13",
+        "Status":  "PASS",
+        "Details":  "Assessment document found."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A14",
+        "Status":  "PASS",
+        "Details":  "Assessment document found."
+    },
+    {
+        "Assessment":  "DOCUMENTATION",
+        "Check":  "A15",
+        "Status":  "WARNING",
+        "Details":  "No matching assessment document found in inventory."
+    },
+    {
+        "Assessment":  "A01-A12",
+        "Check":  "Frontend tests",
+        "Status":  "PASS",
+        "Details":  "Exit code 0. Log: E:\\InsureCore\\evidence\\final-master-audit\\A01-A12-Frontend_tests.log"
+    },
+    {
+        "Assessment":  "A01-A12",
+        "Check":  "Frontend production build",
+        "Status":  "PASS",
+        "Details":  "Exit code 0. Log: E:\\InsureCore\\evidence\\final-master-audit\\A01-A12-Frontend_production_build.log"
+    },
+    {
+        "Assessment":  "A02-A08",
+        "Check":  "Backend regression tests",
+        "Status":  "FAIL",
+        "Details":  "Exit code 1. Log: E:\\InsureCore\\evidence\\final-master-audit\\A02-A08-Backend_regression_tests.log"
+    },
+    {
+        "Assessment":  "A02-A08",
+        "Check":  "Production dependency security audit",
+        "Status":  "PASS",
+        "Details":  "Exit code 0. Log: E:\\InsureCore\\evidence\\final-master-audit\\A02-A08-Production_dependency_security_audit.log"
+    },
+    {
+        "Assessment":  "A13",
+        "Check":  "API documentation tests",
+        "Status":  "FAIL",
+        "Details":  "Exit code 1. Log: E:\\InsureCore\\evidence\\final-master-audit\\A13-API_documentation_tests.log"
+    },
+    {
+        "Assessment":  "A05",
+        "Check":  "Premium engine pytest",
+        "Status":  "PASS",
+        "Details":  "Exit code 0. Log: E:\\InsureCore\\evidence\\final-master-audit\\A05-Premium_engine_pytest.log"
+    },
+    {
+        "Assessment":  "A06",
+        "Check":  "Claims analytics pytest",
+        "Status":  "PASS",
+        "Details":  "Exit code 0. Log: E:\\InsureCore\\evidence\\final-master-audit\\A06-Claims_analytics_pytest.log"
+    },
+    {
+        "Assessment":  "A10",
+        "Check":  "Local assessment validator",
+        "Status":  "PASS",
+        "Details":  "Exit code 0. Log: E:\\InsureCore\\evidence\\final-master-audit\\A10-Local_assessment_validator.log"
+    },
+    {
+        "Assessment":  "A11",
+        "Check":  "Local assessment validator",
+        "Status":  "PASS",
+        "Details":  "Exit code 0. Log: E:\\InsureCore\\evidence\\final-master-audit\\A11-Local_assessment_validator.log"
+    },
+    {
+        "Assessment":  "A12",
+        "Check":  "Validator",
+        "Status":  "FAIL",
+        "Details":  "Validator script missing."
+    },
+    {
+        "Assessment":  "A13",
+        "Check":  "OpenAPI version",
+        "Status":  "PASS",
+        "Details":  "3.1.0"
+    },
+    {
+        "Assessment":  "A13",
+        "Check":  "OpenAPI operations",
+        "Status":  "PASS",
+        "Details":  "Found 63 operations."
+    },
+    {
+        "Assessment":  "A13",
+        "Check":  "Security schemes",
+        "Status":  "PASS",
+        "Details":  "Security schemes declared."
+    },
+    {
+        "Assessment":  "A13",
+        "Check":  "Global security",
+        "Status":  "WARNING",
+        "Details":  "No global security requirement. Inspect operation-level security."
+    },
+    {
+        "Assessment":  "A13",
+        "Check":  "Operations without explicit/inherited security",
+        "Status":  "WARNING",
+        "Details":  "63 operations lack operation-level or global security requirements. This does not prove the actual routes are unprotected."
+    },
+    {
+        "Assessment":  "A13",
+        "Check":  "Endpoint inventory JSON",
+        "Status":  "PASS",
+        "Details":  "Inventory parses successfully."
+    },
+    {
+        "Assessment":  "A13",
+        "Check":  "claims-analytics-openapi.json",
+        "Status":  "PASS",
+        "Details":  "Valid JSON."
+    },
+    {
+        "Assessment":  "A13",
+        "Check":  "express-endpoint-inventory.json",
+        "Status":  "PASS",
+        "Details":  "Valid JSON."
+    },
+    {
+        "Assessment":  "A13",
+        "Check":  "express-openapi.json",
+        "Status":  "PASS",
+        "Details":  "Valid JSON."
+    },
+    {
+        "Assessment":  "A13",
+        "Check":  "generation-summary.json",
+        "Status":  "PASS",
+        "Details":  "Valid JSON."
+    },
+    {
+        "Assessment":  "A13",
+        "Check":  "insurecore-postman-collection.json",
+        "Status":  "PASS",
+        "Details":  "Valid JSON."
+    },
+    {
+        "Assessment":  "A13",
+        "Check":  "premium-engine-openapi.json",
+        "Status":  "PASS",
+        "Details":  "Valid JSON."
+    },
+    {
+        "Assessment":  "A14",
+        "Check":  "default.conf",
+        "Status":  "PASS",
+        "Details":  "Artifact exists."
+    },
+    {
+        "Assessment":  "A14",
+        "Check":  "docker-compose.proxy.yml",
+        "Status":  "PASS",
+        "Details":  "Artifact exists."
+    },
+    {
+        "Assessment":  "A14",
+        "Check":  "ASSESSMENT-14-INSURANCE-DEPLOYMENT.md",
+        "Status":  "PASS",
+        "Details":  "Artifact exists."
+    },
+    {
+        "Assessment":  "A14",
+        "Check":  "ASSESSMENT-14-ROLLBACK-PROCEDURE.md",
+        "Status":  "PASS",
+        "Details":  "Artifact exists."
+    },
+    {
+        "Assessment":  "A14",
+        "Check":  "assessment-14-final-verification.txt",
+        "Status":  "PASS",
+        "Details":  "Artifact exists."
+    },
+    {
+        "Assessment":  "A14",
+        "Check":  "security-header-verification.json",
+        "Status":  "PASS",
+        "Details":  "Artifact exists."
+    },
+    {
+        "Assessment":  "A14",
+        "Check":  "routing-final-verification.json",
+        "Status":  "PASS",
+        "Details":  "Artifact exists."
+    },
+    {
+        "Assessment":  "A14",
+        "Check":  "infrastructure-preservation.json",
+        "Status":  "PASS",
+        "Details":  "Artifact exists."
+    },
+    {
+        "Assessment":  "A14",
+        "Check":  "Nginx encoding",
+        "Status":  "PASS",
+        "Details":  "No UTF-8 BOM."
+    },
+    {
+        "Assessment":  "A14",
+        "Check":  "Proxy health",
+        "Status":  "PASS",
+        "Details":  "Nginx healthy."
+    },
+    {
+        "Assessment":  "A15",
+        "Check":  "ASSESSMENT-15-INCIDENT-RESPONSE.md",
+        "Status":  "WARNING",
+        "Details":  "Artifact missing; review evidence recovery."
+    },
+    {
+        "Assessment":  "A15",
+        "Check":  "assessment-15-final-verification.txt",
+        "Status":  "PASS",
+        "Details":  "Artifact exists."
+    },
+    {
+        "Assessment":  "A15",
+        "Check":  "incident-container-logs.txt",
+        "Status":  "PASS",
+        "Details":  "Artifact exists."
+    },
+    {
+        "Assessment":  "A15",
+        "Check":  "incident-state.json",
+        "Status":  "WARNING",
+        "Details":  "Artifact missing; review evidence recovery."
+    },
+    {
+        "Assessment":  "A15",
+        "Check":  "incident-timeline.json",
+        "Status":  "PASS",
+        "Details":  "Artifact exists."
+    },
+    {
+        "Assessment":  "A15",
+        "Check":  "infrastructure-preservation.json",
+        "Status":  "PASS",
+        "Details":  "Artifact exists."
+    },
+    {
+        "Assessment":  "A15",
+        "Check":  "Temporary drill cleanup",
+        "Status":  "PASS",
+        "Details":  "Temporary container absent."
+    },
+    {
+        "Assessment":  "INFRASTRUCTURE",
+        "Check":  "insurecore-a09-frontend",
+        "Status":  "PASS",
+        "Details":  "Running."
+    },
+    {
+        "Assessment":  "INFRASTRUCTURE",
+        "Check":  "insurecore-a09-backend",
+        "Status":  "PASS",
+        "Details":  "Running."
+    },
+    {
+        "Assessment":  "INFRASTRUCTURE",
+        "Check":  "insurecore-a09-premium",
+        "Status":  "PASS",
+        "Details":  "Running."
+    },
+    {
+        "Assessment":  "INFRASTRUCTURE",
+        "Check":  "insurecore-a09-analytics",
+        "Status":  "PASS",
+        "Details":  "Running."
+    },
+    {
+        "Assessment":  "INFRASTRUCTURE",
+        "Check":  "insurecore-a09-redis",
+        "Status":  "PASS",
+        "Details":  "Running."
+    },
+    {
+        "Assessment":  "INFRASTRUCTURE",
+        "Check":  "insurecore-postgres",
+        "Status":  "PASS",
+        "Details":  "Running."
+    },
+    {
+        "Assessment":  "INFRASTRUCTURE",
+        "Check":  "insurecore-a14-proxy",
+        "Status":  "PASS",
+        "Details":  "Running."
+    },
+    {
+        "Assessment":  "INFRASTRUCTURE",
+        "Check":  "PostgreSQL persistent volume",
+        "Status":  "PASS",
+        "Details":  "Expected volume attached."
+    },
+    {
+        "Assessment":  "RUNTIME",
+        "Check":  "A14 Nginx health",
+        "Status":  "PASS",
+        "Details":  "HTTP 200"
+    },
+    {
+        "Assessment":  "RUNTIME",
+        "Check":  "A14 frontend",
+        "Status":  "PASS",
+        "Details":  "HTTP 200"
+    },
+    {
+        "Assessment":  "RUNTIME",
+        "Check":  "A14 backend live",
+        "Status":  "PASS",
+        "Details":  "HTTP 200"
+    },
+    {
+        "Assessment":  "RUNTIME",
+        "Check":  "A14 backend readiness",
+        "Status":  "PASS",
+        "Details":  "HTTP 200"
+    },
+    {
+        "Assessment":  "GIT",
+        "Check":  "Repository",
+        "Status":  "PASS",
+        "Details":  "E:/InsureCore"
+    },
+    {
+        "Assessment":  "GIT",
+        "Check":  "Current branch",
+        "Status":  "PASS",
+        "Details":  "assessment/10-git-change-governance"
+    },
+    {
+        "Assessment":  "GIT",
+        "Check":  "Remote configuration",
+        "Status":  "WARNING",
+        "Details":  "No Git remote configured; hosted CI and PR status cannot be verified."
+    },
+    {
+        "Assessment":  "GIT",
+        "Check":  "Working tree",
+        "Status":  "WARNING",
+        "Details":  "15 changed/untracked entries. No changes were committed."
+    },
+    {
+        "Assessment":  "A11",
+        "Check":  "GitHub Actions workflow",
+        "Status":  "PASS",
+        "Details":  "Workflow file exists locally."
+    },
+    {
+        "Assessment":  "A11",
+        "Check":  "Hosted GitHub Actions",
+        "Status":  "WARNING",
+        "Details":  "Cannot verify hosted execution without configured remote."
+    }
+]

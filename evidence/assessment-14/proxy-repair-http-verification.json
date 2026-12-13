@@ -1,0 +1,26 @@
+﻿[
+    {
+        "Test":  "Nginx health",
+        "URL":  "http://127.0.0.1:13080/nginx-health",
+        "Status":  200,
+        "Result":  "PASS"
+    },
+    {
+        "Test":  "Frontend through proxy",
+        "URL":  "http://127.0.0.1:13080/",
+        "Status":  200,
+        "Result":  "PASS"
+    },
+    {
+        "Test":  "Backend live health through proxy",
+        "URL":  "http://127.0.0.1:13080/api/v1/health/live",
+        "Status":  200,
+        "Result":  "PASS"
+    },
+    {
+        "Test":  "Backend readiness through proxy",
+        "URL":  "http://127.0.0.1:13080/api/v1/health/ready",
+        "Status":  200,
+        "Result":  "PASS"
+    }
+]

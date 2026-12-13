@@ -1,0 +1,9 @@
+﻿
+> insurecore-frontend@1.0.0 start
+> next start --hostname 0.0.0.0
+
+Γû▓ Next.js 16.5.1
+- Local:         http://localhost:3000
+- Network:       http://0.0.0.0:3000
+Γ£ô Ready in 546ms
+Γ£ô Running next.config.ts took 816ms

@@ -1,0 +1,13 @@
+﻿INSURECORE ASSESSMENT 12 - AUTOMATED TEST INVENTORY
+Generated: 2026-12-13 15:22:30 +05:30
+Total discovered test files: 9
+
+frontend\tests\business-rules.test.cjs
+backend\tests\api.test.js
+backend\tests\auth.test.js
+backend\tests\claim-workflow.test.js
+backend\tests\integration-adapters.test.js
+backend\tests\premium.test.js
+backend\tests\db\database.test.js
+services\premium-engine\tests\test_engine.py
+services\claims-analytics\tests\test_analytics.py

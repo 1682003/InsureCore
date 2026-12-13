@@ -1,0 +1,140 @@
+﻿
+> insurecore-backend@1.0.0 test
+> node --test --experimental-test-coverage
+
+Γ£ö Root endpoint returns backend service information (72.1598ms)
+Γ£ö API metadata endpoint responds successfully (9.1875ms)
+Γ£ö Health liveness endpoint responds successfully (6.837ms)
+Γ£ö Health readiness endpoint responds successfully (6.0368ms)
+Γ£ö Products endpoint returns product catalogue (9.8275ms)
+Γ£ö Product detail endpoint returns an existing product (21.1697ms)
+Γ£ö Unknown product returns 404 (8.4845ms)
+Γ£ö Policy list requires authentication (8.4266ms)
+Γ£ö Policy detail requires authentication (10.848ms)
+Γ£ö Claim list requires authentication (7.2933ms)
+Γ£ö Claim detail requires authentication (9.1426ms)
+Γ£ö Policy pagination endpoint does not bypass authentication (6.624ms)
+Γ£ö Claim pagination endpoint does not bypass authentication (9.3994ms)
+Γ£ö Quote endpoint rejects an invalid request (32.8938ms)
+Γ£ö Quote endpoint accepts a valid synthetic quote request (18.2252ms)
+Γ£ö Unknown API route returns 404 (7.768ms)
+Γ£ö Responses include a request identifier (8.1891ms)
+Γ£ö Client supplied request identifier is propagated (6.9911ms)
+Γ£ö Express identification header is not exposed (7.221ms)
+Γû╢ Authentication and authorization integration
+  Γ£ö Public registration creates policyholder only (1152.3943ms)
+  Γ£ö Public registration cannot assign administrator role (11.529ms)
+  Γ£ö Duplicate registration is rejected (576.1516ms)
+  Γ£ö Login returns access and refresh tokens (690.5428ms)
+  Γ£ö Invalid password is rejected (833.9332ms)
+  Γ£ö Protected profile requires authentication (6.4961ms)
+  Γ£ö Invalid bearer token is rejected (7.2915ms)
+  Γ£ö Authenticated user can read own profile (41.857ms)
+  Γ£ö Policyholder cannot provision privileged accounts (17.877ms)
+  Γ£ö Authenticated policyholder can access policy fixture endpoint (16.5942ms)
+  Γ£ö Authenticated policyholder can access claim fixture endpoint (7.6353ms)
+  Γ£ö Unauthenticated policy detail request is rejected (5.2636ms)
+  Γ£ö Unauthenticated claim detail request is rejected (5.0208ms)
+  Γ£ö Refresh token rotation produces a new token (84.1666ms)
+  Γ£ö Reusing rotated token revokes its entire family (250.5082ms)
+  Γ£ö Security events are recorded (5.2571ms)
+  Γ£ö User password is stored as a bcrypt hash (15.8683ms)
+Γ£ö Authentication and authorization integration (3734.7925ms)
+Γû╢ Claims workflow PostgreSQL integration
+  Γ£ö Policyholder can submit a database-backed claim (47.4006ms)
+  Γ£ö Same intake key replays without creating another claim (13.3336ms)
+  Γ£ö Reusing an idempotency key with different input is rejected (9.3417ms)
+  Γ£ö Currency mismatch is rejected (13.8051ms)
+  Γ£ö Claim event date outside policy period is rejected (9.9507ms)
+  Γ£ö Excluded claim type is rejected (22.0656ms)
+  Γ£ö Missing event date is rejected (7.0176ms)
+  Γ£ö Wrong role cannot perform claim review (6.4281ms)
+  Γ£ö Claims officer can move submitted claim to review (21.2199ms)
+  Γ£ö Claims officer can approve eligible claim (25.2243ms)
+  Γ£ö Policyholder can retrieve own claim and audit history (10.8781ms)
+  Γ£ö Finance officer can settle an approved claim once (18.7623ms)
+  Γ£ö Settlement idempotency replays the original result (9.395ms)
+  Γ£ö Different key cannot settle an already settled claim (9.242ms)
+  Γ£ö Exactly one settlement row exists for the claim (2.6579ms)
+  Γ£ö Finance role cannot access claims review transition (5.3345ms)
+  Γ£ö Workflow listing is tenant-backed and returns claim (7.5621ms)
+  Γ£ö Database audit records the workflow transitions (2.2844ms)
+Γ£ö Claims workflow PostgreSQL integration (5288.3548ms)
+Γ£ö Database connection is available (49.0157ms)
+Γ£ö Core insurance tables exist (46.891ms)
+Γ£ö Synthetic policy and claim records are linked (37.4094ms)
+Γ£ö Database rejects negative claim amounts (31.6134ms)
+Γ£ö payment adapter creates a synthetic payment intent (2.8395ms)
+Γ£ö notification adapter simulates email and SMS (0.343ms)
+Γ£ö document adapter records metadata without uploading bytes (0.2983ms)
+Γ£ö valid webhook HMAC signature is accepted (1.2411ms)
+Γ£ö invalid webhook signature is rejected (0.3769ms)
+Γ£ö expired webhook timestamp is rejected (0.2948ms)
+Γ£ö malformed webhook signature is rejected (0.3279ms)
+Γ£ö retry delay increases exponentially and is capped (0.258ms)
+Γ£ö Premium quote endpoint requires authentication (74.7099ms)
+Γ£ö Policy eligibility endpoint requires authentication (19.1744ms)
+Γ£ö Claim eligibility endpoint requires authentication (5.0171ms)
+Γ£ö Premium quote schema accepts a valid engine request (4.7789ms)
+Γ£ö Premium quote schema rejects deductible equal to coverage (0.4382ms)
+Γ£ö Premium quote schema rejects unsupported product type (0.2746ms)
+Γ£ö Policy eligibility schema rejects expiry before effective date (2.1334ms)
+Γ£ö Policy eligibility schema rejects invalid calendar dates (0.2552ms)
+Γ£ö Claim eligibility schema rejects available coverage above limit (1.8899ms)
+Γ£ö Claim eligibility schema defaults excluded_event to false (0.5734ms)
+Γä╣ tests 78
+Γä╣ suites 0
+Γä╣ pass 78
+Γä╣ fail 0
+Γä╣ cancelled 0
+Γä╣ skipped 0
+Γä╣ todo 0
+Γä╣ duration_ms 36612.7121
+Γä╣ start of coverage report
+Γä╣ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Γä╣ file                       | line % | branch % | funcs % | uncovered lines
+Γä╣ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Γä╣ src                        |        |          |         | 
+Γä╣  app.js                    |  96.61 |    60.00 |  100.00 | 25-26
+Γä╣  config                    |        |          |         | 
+Γä╣   env.js                   |  88.57 |    30.77 |  100.00 | 8-9 16-17
+Γä╣  data                      |        |          |         | 
+Γä╣   demo-data.js             | 100.00 |   100.00 |  100.00 | 
+Γä╣  db                        |        |          |         | 
+Γä╣   pool.js                  |  53.66 |    50.00 |    0.00 | 8-9 20-24 28-37 40-41
+Γä╣  middleware                |        |          |         | 
+Γä╣   authenticate.js          |  93.33 |    91.67 |  100.00 | 20-25
+Γä╣   authorize.js             |  28.24 |    83.33 |   50.00 | 7-14 31-54 57-85
+Γä╣   error-handler.js         |  82.81 |    46.15 |  100.00 | 24-25 53-61
+Γä╣   request-id.js            | 100.00 |   100.00 |  100.00 | 
+Γä╣   validate.js              | 100.00 |   100.00 |  100.00 | 
+Γä╣  routes                    |        |          |         | 
+Γä╣   auth.routes.js           |  71.74 |    88.89 |   66.67 | 103-114 133-134 144-181
+Γä╣   claim-workflow.routes.js |  91.29 |    64.44 |  100.00 | 16-17 26-27 78-83 120-121 228-229 283-288 306-307 312-313 359-364 458-459 500-501 526-527 539-540 562-563 580-586 601-602 621-626 680-685 745-746 764-770 813-818 856-857
+Γä╣   claim.routes.js          |  60.00 |   100.00 |   50.00 | 28-47
+Γä╣   health.routes.js         | 100.00 |   100.00 |  100.00 | 
+Γä╣   index.js                 | 100.00 |   100.00 |  100.00 | 
+Γä╣   integrations.routes.js   |  18.02 |   100.00 |    0.00 | 64-66 68-80 82-86 88-174 176-189 191-203 210-235 243-327 335-384 392-449 457-490 498-531 539-579 585-685
+Γä╣   policy.routes.js         |  60.00 |   100.00 |   50.00 | 28-47
+Γä╣   premium.routes.js        |  37.76 |   100.00 |    0.00 | 21-41 49-68 76-95
+Γä╣   product.routes.js        | 100.00 |   100.00 |  100.00 | 
+Γä╣   quote.routes.js          | 100.00 |   100.00 |  100.00 | 
+Γä╣  schemas                   |        |          |         | 
+Γä╣   auth.schema.js           | 100.00 |   100.00 |  100.00 | 
+Γä╣   premium.schema.js        | 100.00 |   100.00 |  100.00 | 
+Γä╣   quote.schema.js          | 100.00 |   100.00 |  100.00 | 
+Γä╣  security                  |        |          |         | 
+Γä╣   password.js              |  78.57 |    50.00 |  100.00 | 8-9 12-13 24-25
+Γä╣   roles.js                 |  96.61 |   100.00 |    0.00 | 58-59
+Γä╣   tokens.js                |  95.92 |    85.71 |  100.00 | 8-9
+Γä╣  services                  |        |          |         | 
+Γä╣   auth.service.js          |  70.63 |    45.45 |   80.00 | 110-115 182-183 208-222 230-245 356-363 398-414 474-509 512-587 602-603
+Γä╣   integration-adapters.js  |  92.66 |    73.68 |  100.00 | 70-71 74-75 80-81 100-101
+Γä╣   integration-config.js    |   4.00 |   100.00 |    0.00 | 2-25
+Γä╣   pagination.js            |  80.49 |    60.00 |  100.00 | 8-9 12-17
+Γä╣   premium-engine.client.js |   4.55 |   100.00 |    0.00 | 5-88
+Γä╣   quote.service.js         |  81.25 |    75.00 |  100.00 | 11-16
+Γä╣ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Γä╣ all files                  |  68.24 |    68.89 |   72.07 | 
+Γä╣ -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Γä╣ end of coverage report

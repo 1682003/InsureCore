@@ -1,0 +1,284 @@
+:root {
+  --background: #f3f6fa;
+  --foreground: #18283d;
+  --primary: #173f73;
+  --secondary: #2877bd;
+  --muted: #6a788b;
+  --border: #e0e7ef;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.topbar {
+  min-height: 76px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 5%;
+  gap: 20px;
+}
+
+.brand {
+  color: var(--primary);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.brand span {
+  color: var(--secondary);
+}
+
+.topbar small {
+  color: var(--muted);
+}
+
+.main {
+  max-width: 1450px;
+  padding: 32px 5%;
+  margin: auto;
+}
+
+.hero {
+  padding: 40px;
+  border-radius: 18px;
+  color: white;
+  background: linear-gradient(120deg, #173f73, #2877bd);
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 0 0 12px;
+}
+
+.hero p {
+  line-height: 1.7;
+  max-width: 780px;
+  color: #e5efff;
+}
+
+.section-heading {
+  margin: 32px 0 16px;
+}
+
+.section-heading h2 {
+  font-size: 22px;
+  margin: 0 0 7px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.role-card, .panel, .stat-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(23, 63, 115, .04);
+}
+
+.role-card {
+  text-align: left;
+  color: var(--foreground);
+}
+
+.role-card h3 {
+  margin: 12px 0 8px;
+}
+
+.role-card p, .muted {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.role-card[aria-pressed="true"] {
+  border: 2px solid var(--secondary);
+}
+
+.icon {
+  height: 44px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  background: #eaf3ff;
+  border-radius: 12px;
+  font-size: 22px;
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 5px 10px;
+  background: #eaf3ff;
+  color: #174c83;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.button {
+  display: inline-block;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 16px;
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button-light {
+  background: white;
+  color: var(--primary);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px;
+}
+
+.stat-card strong {
+  display: block;
+  color: var(--primary);
+  font-size: 28px;
+  margin: 10px 0 5px;
+}
+
+.stat-card span, .stat-card small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.panel {
+  margin-top: 20px;
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.field input, .field select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccd7e4;
+  border-radius: 8px;
+  background: white;
+  color: var(--foreground);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 650px;
+}
+
+th, td {
+  padding: 13px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 13px;
+}
+
+th {
+  color: var(--muted);
+  background: #f8fafc;
+}
+
+.notice {
+  background: #fff8e6;
+  border: 1px solid #f1dfad;
+  color: #79591c;
+  padding: 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.success {
+  background: #eaf8ef;
+  color: #17683a;
+  border: 1px solid #bde5ca;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.footer {
+  padding: 28px 5%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .main {
+    padding: 22px 4%;
+  }
+
+  .hero {
+    padding: 24px;
+  }
+}

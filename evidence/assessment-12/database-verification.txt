@@ -1,0 +1,22 @@
+﻿
+> insurecore-backend@1.0.0 db:verify
+> node src/db/verify.js
+
+{
+  "success": true,
+  "database": "insurecore",
+  "tables": {
+    "tenants": 1,
+    "customers": 3,
+    "insurance_products": 4,
+    "policies": 3,
+    "claims": 3,
+    "audit_events": 0,
+    "schema_migrations": 6
+  },
+  "integrity": {
+    "orphan_claims": 0,
+    "orphan_policies": 0
+  },
+  "checkedAt": "2026-12-13T09:52:17.663Z"
+}

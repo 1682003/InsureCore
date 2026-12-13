@@ -1,0 +1,30 @@
+﻿[
+    {
+        "Component":  "Express Backend",
+        "URL":  "http://127.0.0.1:14090/api/v1/health/live",
+        "Result":  "PASS",
+        "StatusCode":  200,
+        "Details":  "{\"success\":true,\"data\":{\"status\":\"alive\",\"service\":\"insurecore-backend\",\"timestamp\":\"2026-12-13T09:59:00.219Z\"},\"requestId\":\"922c47a8-e625-47bb-a9ed-1e4c5af56c37\"}"
+    },
+    {
+        "Component":  "Express Backend",
+        "URL":  "http://127.0.0.1:14090/api/v1/health/ready",
+        "Result":  "PASS",
+        "StatusCode":  200,
+        "Details":  "{\"success\":true,\"data\":{\"status\":\"ready\",\"checks\":{\"application\":\"ok\",\"database\":\"not_configured\",\"redis\":\"not_configured\"},\"note\":\"Infrastructure dependency checks will be implemented in later assessments.\"},\"requestId\":\"6c9ba7b7-9b39-4b9f-a4a0-3cb97c10c812\"}"
+    },
+    {
+        "Component":  "insurecore-a09-premium",
+        "URL":  "Docker container",
+        "Result":  "healthy",
+        "StatusCode":  0,
+        "Details":  "Container state: running"
+    },
+    {
+        "Component":  "insurecore-a09-analytics",
+        "URL":  "Docker container",
+        "Result":  "healthy",
+        "StatusCode":  0,
+        "Details":  "Container state: running"
+    }
+]
