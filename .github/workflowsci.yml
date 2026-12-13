@@ -125,6 +125,8 @@ jobs:
 
       - name: Apply database migrations
         run: npm run db:migrate --if-present
+      - name: Seed synthetic insurance data
+        run: npm run db:seed
 
       - name: Run backend tests
         run: npm test
